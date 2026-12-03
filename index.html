@@ -340,11 +340,11 @@ sp.innerHTML=T.map(x=>{const s=x.s[0];return `<g class="spot" tabindex="0" role=
 <circle class="halo" r="17" fill="${C[s]}"/>
 ${x.s.length>1?`<circle r="21" fill="${C[x.s[1]]}"/>`:""}
 <circle class="r" r="17" fill="${C[s]}"/><text text-anchor="middle" dy="6">${x.n}</text></g>`}).join("");
-const cnt=f=>T.filter(x=>f==="all"||x.s.includes(f)).length;
+const cnt=f=>T.concat(M).filter(x=>f==="all"||x.s.includes(f)).length;
 ["all","ok","warn","no"].forEach(f=>document.getElementById("n-"+f).textContent=cnt(f));
 let F="all";
 const apply=()=>{const w=norm(q.value.trim());let shown=0;
-for(const x of T){const el=document.getElementById(x.id);const okF=F==="all"||x.s.includes(F);const okQ=!w||norm(x.t+" "+x.k+" "+x.sh+" "+x.b).includes(w);el.hidden=!(okF&&okQ);if(!el.hidden)shown++}
+for(const x of T.concat(M)){const el=document.getElementById(x.id);const okF=F==="all"||x.s.includes(F);const okQ=!w||norm(x.t+" "+(x.k||"")+" "+x.sh+" "+x.b).includes(w);el.hidden=!(okF&&okQ);if(!el.hidden)shown++}
 empty.hidden=shown>0};
 document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;F=b.dataset.f;
 for(const c of document.querySelectorAll(".chip"))c.setAttribute("aria-pressed",c===b?"true":"false");apply()});
