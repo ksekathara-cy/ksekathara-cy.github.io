@@ -27,7 +27,7 @@ h1,h2,h3{font-family:Commissioner,"Noto Sans",system-ui,sans-serif;letter-spacin
 a{color:inherit;text-underline-offset:3px}
 .band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-.notice{background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;padding:10px max(5vw,16px)}
+.notice{background:var(--soft);border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45;padding:8px max(5vw,16px)}
 .notice .wrap{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
 .notice b{font-weight:700}
 .brand{font-family:Commissioner,sans-serif;font-weight:800}
@@ -52,11 +52,41 @@ a{color:inherit;text-underline-offset:3px}
 .keyrow span{display:inline-flex;align-items:center;gap:8px}
 .dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
 .d-ok{background:#1fae5b}.d-warn{background:#f2a900}.d-no{background:#e0362c}
-.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.tools{position:static;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
 .tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .chipsrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .chip{flex:none}
-@media(max-width:600px){.tools{position:static}.chipsrow{margin-inline:-2px}#q{flex-basis:100%}}
+@media(max-width:600px){.chipsrow{margin-inline:-2px}#q{flex-basis:100%}}
+.tabs{position:sticky;top:0;z-index:6;background:var(--road);border-bottom:1px solid #000;padding-inline:max(5vw,8px)}
+.tabrow{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#cfd5da;text-decoration:none;font:600 15.5px "Noto Sans",sans-serif;padding:12px 14px 10px;border-bottom:3px solid transparent;min-height:48px;display:flex;align-items:center}
+.tabs a:hover{color:#fff}
+.tabs a[aria-current=page]{color:#fff;border-bottom-color:#f2a900}
+@media(max-width:480px){.tabs{padding-inline:4px}.tabs a{padding:12px 9px 10px;font-size:14.5px}}
+.view[hidden]{display:none}
+.grp{margin-bottom:30px}
+.grp[hidden]{display:none}
+.grp h2{font-size:clamp(21px,2.6vw,26px);margin:0 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gc{font:600 14px "Noto Sans",sans-serif;color:var(--mut)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:760px){.list{grid-template-columns:minmax(0,1fr)}}
+details.card{padding:0;gap:0;display:block}
+details.card>summary{list-style:none;cursor:pointer;padding:15px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 12px;align-items:start;min-height:48px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary:focus-visible{outline:3px solid #2f7cf6;outline-offset:-3px;border-radius:14px}
+.sdots{display:flex;gap:4px;padding-top:5px;grid-row:span 2}
+.stitle{font:700 18px/1.25 Commissioner,"Noto Sans",sans-serif;letter-spacing:-.01em}
+.stitle .num{font-size:14px;color:var(--mut);margin-right:6px}
+.sshort{grid-column:2;color:var(--mut);font-size:15px;line-height:1.45}
+.chev{width:10px;height:10px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg);margin:7px 4px 0;transition:transform .2s}
+details[open] .chev{transform:rotate(-135deg);margin-top:11px}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
+.cbody{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;border-top:1px dashed var(--line);padding-top:14px}
+.cbody p{margin:0}
+.cbody ul{margin:0;padding-left:20px}
+.vhead{padding-bottom:8px}
+.vhead h1{font-size:clamp(30px,4.4vw,44px);max-width:20ch}
+.vhead p{color:var(--mut);max-width:64ch;margin:12px 0 0}
 .chip{font:600 15px "Noto Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .chip:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #2f7cf6;outline-offset:2px}
@@ -100,14 +130,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <body>
 
 <div class="notice"><div class="wrap">
-<span><b class="brand">Ξεκάθαρα Κύπρος</b> · <b>Ανεξάρτητη εθελοντική σελίδα, όχι κρατική.</b> Απλοποιούμε επίσημα κείμενα. Αν κάτι διαφέρει, ισχύει η επίσημη πηγή που δίνουμε σε κάθε θέμα.</span>
-<span>Ελέγχθηκε: 3 Δεκεμβρίου 2026</span>
+<span><b class="brand">Ξεκάθαρα Κύπρος</b> · Εθελοντική σελίδα, όχι κρατική. Αν κάτι διαφέρει, ισχύει η επίσημη πηγή κάθε θέματος.</span>
+<span>Ελέγχθηκε: 3/12/2026</span>
 </div></div>
 
+<nav class="tabs" aria-label="Ενότητες"><div class="tabrow">
+<a href="#auto" data-v="auto">Αυτοκίνητο</a><a href="#moto" data-v="moto">Μοτοσικλέτα</a><a href="#diadikasia" data-v="diadikasia">Τι κάνω</a><a href="#piges" data-v="piges">Πηγές</a>
+</div></nav>
+
+<div class="view" id="auto">
 <header class="band hero">
 <div class="wrap">
 <h1>Τι μπορείς να αλλάξεις στο αυτοκίνητό σου στην Κύπρο</h1>
-<p>Οι κανόνες του Τμήματος Οδικών Μεταφορών για αλλαγές και μετατροπές, με απλά λόγια. Πάτησε ένα σημείο στο αυτοκίνητο ή διάλεξε χρώμα πιο κάτω. Έχεις μοτοσικλέτα; <a href="#motosikletes" style="color:#fff">Δες εδώ</a>.</p>
+<p>Οι κανόνες του Τμήματος Οδικών Μεταφορών για αλλαγές και μετατροπές, με απλά λόγια. Πάτησε ένα σημείο στο αυτοκίνητο ή διάλεξε χρώμα πιο κάτω. Έχεις μοτοσικλέτα; <a href="#moto" style="color:#fff">Δες εδώ</a>.</p>
 <div class="fig">
 <svg id="car" viewBox="40 88 780 242" role="img" aria-label="Αυτοκίνητο με αριθμημένα σημεία για κάθε κανόνα">
 <defs>
@@ -155,17 +190,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></nav>
 
 <main class="band"><div class="wrap">
-<div class="grid" id="cards"></div>
+<div id="cards"></div>
 <div class="empty" id="empty" hidden>Δεν βρέθηκε θέμα. Δοκίμασε άλλη λέξη ή πάτησε «Όλα».</div>
 </div></main>
+</div>
 
-<section class="band" id="motosikletes" style="padding-top:0"><div class="wrap">
-<h2 style="font-size:clamp(26px,3.4vw,36px);margin-bottom:8px">Μοτοσικλέτες</h2>
-<p style="color:var(--mut);max-width:64ch;margin:0 0 22px">Για μοτοσικλέτες δεν υπάρχει εγχειρίδιο μετατροπών. Τα πιο κάτω είναι όσα λέει ρητά ο νόμος και το ΤΟΜ. Θα προσθέτουμε κι άλλα όσο βρίσκουμε επίσημες πηγές.</p>
-<div class="grid" id="mcards"></div>
+<section class="band view" id="moto" hidden><div class="wrap">
+<div class="vhead"><h1>Τι μπορείς να αλλάξεις στη μοτοσικλέτα σου</h1>
+<p style="margin-bottom:22px">Για μοτοσικλέτες δεν υπάρχει εγχειρίδιο μετατροπών. Τα πιο κάτω είναι όσα λέει ρητά ο νόμος και το ΤΟΜ. Θα προσθέτουμε κι άλλα όσο βρίσκουμε επίσημες πηγές.</p></div>
+<div class="list" id="mcards"></div>
 </div></section>
 
-<section class="band how" id="diadikasia"><div class="wrap">
+<section class="band how view" id="diadikasia" hidden><div class="wrap">
 <h2>Τι κάνεις σε κάθε περίπτωση</h2>
 <p class="lead">Η αντικατάσταση ενός εξαρτήματος με άλλο ακριβώς ίδιου τύπου, όπως αυτό που είχε το αυτοκίνητο από το εργοστάσιο, είναι απλή συντήρηση. Δεν χρειάζεται καμία από τις πιο κάτω διαδικασίες.</p>
 <div class="cols">
@@ -192,7 +228,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div>
 </div></section>
 
-<section class="band about" id="piges"><div class="wrap two">
+<section class="band about view" id="piges" hidden><div class="wrap two">
 <div>
 <h2>Από πού τα πήραμε</h2>
 <ul>
@@ -325,15 +361,19 @@ const C={ok:"#1fae5b",warn:"#f2a900",no:"#e0362c"};
 const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const norm=v=>v.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ς/g,"σ");
 const cards=document.getElementById("cards"),empty=document.getElementById("empty"),q=document.getElementById("q");
-const card=x=>`<article class="card" id="${x.id}" data-s="${x.s.join(" ")}">
-<div class="badges">${x.s.map(s=>`<span class="b b-${s}"><i class="dot d-${s}"></i>${L[s]}</span>`).join("")}</div>
-<h3><span class="num">${x.n}</span>${esc(x.t)}</h3>
-<p class="short">${esc(x.sh)}</p>
+const card=x=>`<details class="card" id="${x.id}" data-s="${x.s.join(" ")}"><summary>
+<span class="sdots">${x.s.map(s=>`<i class="dot d-${s}" title="${L[s]}"></i>`).join("")}</span>
+<span class="stitle"><span class="num">${x.n}</span>${esc(x.t)}</span><span class="chev" aria-hidden="true"></span>
+<span class="sshort">${esc(x.sh)}</span></summary>
+<div class="cbody">
+${x.s.length?`<div class="badges">${x.s.map(s=>`<span class="b b-${s}"><i class="dot d-${s}"></i>${L[s]}</span>`).join("")}</div>`:""}
 <p>${esc(x.b)}</p>
 ${x.c.length?`<ul>${x.c.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}
-<div class="src">Πηγή: ${x.full?"":"Εγχειρίδιο ΤΟΜ, "}${esc(x.src)} · <a href="#lathos">Βρήκες λάθος;</a></div>
-</article>`;
-cards.innerHTML=T.map(card).join("");
+<div class="src">Πηγή: ${x.full?"":"Εγχειρίδιο ΤΟΜ, "}${esc(x.src)} · <a href="#piges" data-l="1">Βρήκες λάθος;</a></div>
+</div></details>`;
+const G=[["Τζάμια και φώτα",["fime","fota","provoleis"]],["Ρόδες και ανάρτηση",["zantes","anartisi"]],["Μηχανή και εξάτμιση",["isxys","exatmisi","kivotio","filtro"]],["Αμάξωμα και εσωτερικό",["xroma","exoterika","esoterika","bullbar","plaisio"]]];
+G.flatMap(g=>g[1]).forEach((id,i)=>{T.find(x=>x.id===id).n=i+1});
+cards.innerHTML=G.map(([t,ids])=>`<section class="grp"><h2>${esc(t)} <span class="gc">${ids.length} θέματα</span></h2><div class="list">${ids.map(id=>card(T.find(x=>x.id===id))).join("")}</div></section>`).join("");
 document.getElementById("mcards").innerHTML=M.map(card).join("");
 const sp=document.getElementById("spots");
 sp.innerHTML=T.map(x=>{const s=x.s[0];return `<g class="spot" tabindex="0" role="link" aria-label="${x.n}. ${esc(x.t)}: ${L[s]}" data-id="${x.id}" transform="translate(${x.x} ${x.y})">
@@ -344,13 +384,20 @@ const cnt=f=>T.concat(M).filter(x=>f==="all"||x.s.includes(f)).length;
 ["all","ok","warn","no"].forEach(f=>document.getElementById("n-"+f).textContent=cnt(f));
 let F="all";
 const apply=()=>{const w=norm(q.value.trim());let shown=0;
-for(const x of T.concat(M)){const el=document.getElementById(x.id);const okF=F==="all"||x.s.includes(F);const okQ=!w||norm(x.t+" "+(x.k||"")+" "+x.sh+" "+x.b).includes(w);el.hidden=!(okF&&okQ);if(!el.hidden)shown++}
+for(const x of T.concat(M)){const el=document.getElementById(x.id);const okF=F==="all"||x.s.includes(F);const okQ=!w||norm(x.t+" "+(x.k||"")+" "+x.sh+" "+x.b).includes(w);el.hidden=!(okF&&okQ);if(!el.hidden){shown++;if(w)el.open=true}}
+for(const g of document.querySelectorAll(".grp,#moto .list")){const n=[...g.querySelectorAll(".card")].filter(c=>!c.hidden).length;if(g.classList.contains("grp")){g.hidden=n===0;g.querySelector(".gc").textContent=n+(n===1?" θέμα":" θέματα")}}
 empty.hidden=shown>0};
 document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;F=b.dataset.f;
 for(const c of document.querySelectorAll(".chip"))c.setAttribute("aria-pressed",c===b?"true":"false");apply()});
 q.addEventListener("input",apply);
-const go=id=>{F="all";q.value="";for(const c of document.querySelectorAll(".chip"))c.setAttribute("aria-pressed",c.dataset.f==="all"?"true":"false");apply();
-const el=document.getElementById(id);if(!el)return;for(const c of document.querySelectorAll(".card.hit"))c.classList.remove("hit");el.classList.add("hit");el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
+const V=["auto","moto","diadikasia","piges"];
+const show=()=>{let v=location.hash.slice(1);if(!V.includes(v))v="auto";for(const id of V)document.getElementById(id).hidden=id!==v;for(const a of document.querySelectorAll(".tabs a"))a.setAttribute("aria-current",a.dataset.v===v?"page":"false");return v};
+let cur=show();
+window.addEventListener("hashchange",()=>{const v=show();if(v!==cur)window.scrollTo(0,0);cur=v;if(pend){const t=pend;pend=null;setTimeout(t,30)}});
+let pend=null;
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-l]");if(!a)return;e.preventDefault();const t=()=>document.getElementById("lathos").scrollIntoView({block:"start"});if(location.hash==="#piges")t();else{pend=t;location.hash="piges"}});
+const go=id=>{if(cur!=="auto"){location.hash="auto"}F="all";q.value="";for(const c of document.querySelectorAll(".chip"))c.setAttribute("aria-pressed",c.dataset.f==="all"?"true":"false");apply();
+const el=document.getElementById(id);if(!el)return;for(const c of document.querySelectorAll(".card.hit"))c.classList.remove("hit");el.classList.add("hit");el.open=true;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
 const fit=()=>{const k=(document.getElementById("car").clientWidth||780)/780;const r=Math.min(26,Math.max(17,12/k));for(const g of sp.querySelectorAll(".spot")){g.querySelectorAll("circle").forEach(c=>c.setAttribute("r",c.classList.contains("r")||c.classList.contains("halo")?r:r+4));const t=g.querySelector("text");t.style.fontSize=(r*1.02)+"px";t.setAttribute("dy",r*.36)}};
 const ro=new ResizeObserver(fit);ro.observe(document.getElementById("car"));
 const cp=document.getElementById("copy");cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("ksekatharacy@gmail.com");cp.textContent="Αντιγράφηκε"}catch(e){cp.textContent="Επίλεξέ το και αντίγραψέ το"}setTimeout(()=>cp.textContent="Αντιγραφή",2500)});
