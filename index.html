@@ -39,7 +39,7 @@ a{color:inherit;text-underline-offset:3px}
 .hero p{color:#cfd5da;max-width:62ch;margin:14px 0 0}
 .fig{position:relative;margin-top:clamp(14px,3vw,30px)}
 .fig svg{display:block;width:100%;height:auto}
-.view,#astynomia,.card{scroll-margin-top:64px}
+.view,#astynomia,#entypa,#lexeis,.card{scroll-margin-top:64px}
 .spot{cursor:pointer}
 .spot circle.r{stroke:#fff;stroke-width:3}
 .spot text{font:700 17px Commissioner,sans-serif;fill:#fff;pointer-events:none}
@@ -92,6 +92,9 @@ ul.quick .m{width:24px;height:24px;border-radius:50%;display:inline-flex;align-i
 .m-u{background:#fff;color:#5b6472!important;border:2px solid #9aa1ab}
 .m-y{background:var(--ok)}.m-n{background:var(--no)}.m-w{background:var(--warn)}.m-i{background:#5b6472}
 .quickbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;margin:14px 0 18px}
+.gloss{margin:0;display:grid;gap:4px}
+.gloss dt{font-weight:800;margin-top:12px}
+.gloss dd{margin:0;color:var(--ink);line-height:1.5}
 .quickbox h3{font-size:19px;margin:0 0 12px}
 details.more{border:1px solid var(--line);border-radius:10px;padding:0 12px}
 details.more>summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px;color:var(--mut)}
@@ -220,10 +223,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="quickbox"><h3>Με λίγα λόγια</h3>
 <ul class="quick">
 <li><span class="m m-y">✓</span><span><b>Ίδιο εξάρτημα με το εργοστασιακό:</b> είναι απλή συντήρηση, δεν κάνεις τίποτα.</span></li>
-<li><span class="m m-y">✓</span><span><b>«Επιτρέπεται, με όρους»:</b> συμπληρώνεις το ΤΟΜ 143, το κρατάς στο αυτοκίνητο και ελέγχεται στο επόμενο MOT.</span></li>
-<li><span class="m m-w">!</span><span><b>«Θέλει έγκριση»:</b> <b>πριν</b> την αλλαγή καλείς μηχανολόγο μηχανικό του μητρώου του ΤΟΜ (ΤΟΜ 142Α/142Β).</span></li>
+<li><span class="m m-y">✓</span><span><b>«Επιτρέπεται, με όρους»:</b> συμπληρώνεις το <a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf#page=51">ΤΟΜ 143</a>, το κρατάς στο αυτοκίνητο και ελέγχεται στο επόμενο MOT.</span></li>
+<li><span class="m m-w">!</span><span><b>«Θέλει έγκριση»:</b> <b>πριν</b> την αλλαγή καλείς μηχανολόγο μηχανικό του μητρώου του ΤΟΜ (<a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf#page=46">ΤΟΜ 142Α</a> / <a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf#page=49">142Β</a>).</span></li>
 <li><span class="m m-n">✗</span><span><b>«Απαγορεύεται»:</b> δεν γίνεται ούτε με αίτηση.</span></li>
 <li><span class="m m-i">i</span><span><b>MOT αυτοκινήτου:</b> πρώτο 4 χρόνια από τότε που χρησιμοποιήθηκε για πρώτη φορά, μετά κάθε 2. Κόβεσαι αν βρεθεί «μείζων» ή «επικίνδυνη» αστοχία.</span></li>
+<li><span class="m m-i">i</span><span><b>Έντυπα και λέξεις που δεν ξέρεις:</b> <a href="#diadikasia" onclick="document.getElementById('entypa').scrollIntoView({behavior:'smooth'});return false">έντυπα ΤΟΜ</a> · <a href="#diadikasia" onclick="document.getElementById('lexeis').scrollIntoView({behavior:'smooth'});return false">τι σημαίνουν οι λέξεις</a>.</span></li>
 <li><span class="m m-i">i</span><span><b>Σε σταμάτησε η Αστυνομία για θόρυβο;</b> <a href="#diadikasia" onclick="document.getElementById('astynomia').scrollIntoView({behavior:'smooth'});return false">Δες τι γίνεται πιο κάτω</a>.</span></li>
 </ul></div>
 <p class="lead">Η αντικατάσταση ενός εξαρτήματος με άλλο ακριβώς ίδιου τύπου, όπως αυτό που είχε το αυτοκίνητο από το εργοστάσιο, είναι απλή συντήρηση. Δεν χρειάζεται καμία από τις πιο κάτω διαδικασίες.</p>
@@ -284,6 +288,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </ol></div>
 </div>
 <p class="src">Πηγή: <a href="https://www.cylaw.org/nomoi/enop/non-ind/1972_1_86/full.html">Νόμος 86/1972, άρθρο 30</a> («Ειδική διάταξη για απαγόρευση οδήγησης μηχανοκίνητου οχήματος το οποίο έχει υποστεί μη επιτρεπόμενη μετατροπή»).</p>
+
+<h2 id="entypa" style="margin-top:2.2rem">Τα έντυπα</h2>
+<p class="lead">Τα έντυπα για αλλαγές και μετατροπές είναι στο Παράρτημα Β του εγχειριδίου του ΤΟΜ. Πατάς και ανοίγει το PDF στη σωστή σελίδα (σε κάποια κινητά ανοίγει στην αρχή· τότε πήγαινε στη σελίδα που γράφει).</p>
+<div class="quickbox"><ul class="quick">
+<li><span class="m m-i">i</span><span><a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf#page=51"><b>ΤΟΜ 143</b></a>: Αλλαγή / Μετατροπή / Προσαρμογή χαρακτηριστικού. Για ό,τι «επιτρέπεται, με όρους» και ό,τι «θέλει έγκριση». Σελ. 51–52.</span></li>
+<li><span class="m m-i">i</span><span><a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf#page=46"><b>ΤΟΜ 142Α</b></a>: Έκθεση μηχανολόγου μηχανικού, μέρος Α (πριν την αλλαγή). Σελ. 46–48.</span></li>
+<li><span class="m m-i">i</span><span><a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf#page=49"><b>ΤΟΜ 142Β</b></a>: Έκθεση μηχανολόγου μηχανικού, μέρος Β (μετά την αλλαγή). Σελ. 49–50.</span></li>
+<li><span class="m m-i">i</span><span><a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf#page=44"><b>ΤΟΜ 140</b></a>: Αλλαγή κινητήρα διαφορετικών χαρακτηριστικών. Σελ. 44.</span></li>
+<li><span class="m m-i">i</span><span><a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf#page=45"><b>ΤΟΜ 141</b></a>: Αλλαγή κινητήρα ίδιων χαρακτηριστικών. Σελ. 45.</span></li>
+<li><span class="m m-i">i</span><span><a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf#page=53"><b>ΤΟΜ 144</b></a>: Αλλαγή κινητήρα / αμαξώματος ή πλαισίου / χρώματος / κατηγορίας οχήματος. Σελ. 53.</span></li>
+</ul></div>
+<p class="src">Στη σελίδα εντύπων του ΤΟΜ «Αλλαγές / Μετατροπές» (ενημέρωση 4/12/2026) υπάρχει σήμερα μόνο το ΤΟΜ 130 (αλλαγή κατηγορίας ή χρήσης οχήματος). Τα ΤΟΜ 140–144 τα βρήκαμε μόνο μέσα στο εγχειρίδιο. Αν υπάρχει νεότερη έκδοσή τους: δεν διευκρινίζεται.</p>
+
+<h2 id="lexeis" style="margin-top:2.2rem">Τι σημαίνουν οι λέξεις</h2>
+<dl class="gloss">
+<dt>ΤΟΜ</dt><dd>Τμήμα Οδικών Μεταφορών.</dd>
+<dt>Έφορος</dt><dd>Ο Έφορος Μηχανοκινήτων Οχημάτων. Τον διορίζει το Υπουργικό Συμβούλιο για να εφαρμόζει τον νόμο για τα οχήματα και τους Κανονισμούς του (άρθρο 3, Νόμος 86/1972). Από αυτόν εξαρτώνται οι εγκρίσεις.</dd>
+<dt>MOT</dt><dd>Ο περιοδικός τεχνικός έλεγχος του οχήματος. Γίνεται σε αδειοδοτημένο ιδιωτικό κέντρο τεχνικού ελέγχου (επίσημα: ΙΚΤΕΟ).</dd>
+<dt>Πιστοποιητικό Καταλληλότητας</dt><dd>Το έγγραφο που παίρνεις όταν περάσεις το MOT.</dd>
+<dt>Πιστοποιητικό Εγγραφής</dt><dd>Το έγγραφο εγγραφής του οχήματος. Μετά από αλλαγή κινητήρα, turbo, κιβωτίου, χρώματος, αμαξώματος ή πλαισίου εκδίδεται νέο, και μέχρι τότε δεν οδηγείς.</dd>
+<dt>Ελάσσων, μείζων, επικίνδυνη αστοχία</dt><dd>Οι τρεις βαθμοί για ό,τι βρει το MOT. Με «ελάσσων» το όχημα κρίνεται «κατάλληλο» και περνά. Με «μείζων» ή «επικίνδυνη» κρίνεται «ακατάλληλο» και κόβεται (Κ.Δ.Π. 254/2019).</dd>
+<dt>Υπεύθυνος γραμμής</dt><dd>Ο υπεύθυνος στο κέντρο MOT. Ελέγχει την αλλαγή και υπογράφει το ΤΟΜ 143, ή απορρίπτει το όχημα.</dd>
+<dt>Μηχανολόγος μηχανικός του μητρώου του ΤΟΜ</dt><dd>Μηχανικός γραμμένος στο μητρώο του ΤΟΜ. Για αλλαγές που θέλουν έγκριση ετοιμάζει έκθεση πριν (ΤΟΜ 142Α) και μετά (ΤΟΜ 142Β).</dd>
+<dt>SVA</dt><dd>Έγκριση Τύπου Μεμονωμένου Οχήματος: εξέταση που χρειάζεται σε μεγάλες αλλαγές, π.χ. κινητήρα άλλου μοντέλου ή καινούργιο πλαίσιο.</dd>
+<dt>Έγκριση τύπου, σήμα «e» / «E»</dt><dd>Εξάρτημα με ευρωπαϊκή έγκριση τύπου έχει πάνω του σήμα έγκρισης: «e» ή «E» μέσα σε πλαίσιο ή κύκλο.</dd>
+<dt>Εξώδικο</dt><dd>Πρόστιμο που πληρώνεις χωρίς να πάει η υπόθεση στο δικαστήριο. Αν το πληρώσεις μέσα στην προθεσμία της ειδοποίησης (και, όπου υπάρχουν, δεχτείς τους βαθμούς ποινής), δεν ασκείται δίωξη (άρθρο 20Α, Νόμος 86/1972).</dd>
+<dt>Κ.Δ.Π.</dt><dd>Κανονιστική Διοικητική Πράξη: Κανονισμοί ή Διατάγματα που δημοσιεύονται στην Επίσημη Εφημερίδα της Δημοκρατίας. Π.χ. οι αλλαγές στο MOT ή στα όρια θορύβου.</dd>
+<dt>Μ1, L1e–L7e</dt><dd>Κατηγορίες οχημάτων. Μ1: επιβατικά αυτοκίνητα. L1e έως L7e: μοτοποδήλατα, μοτοσικλέτες, τρίκυκλα και τετράκυκλα.</dd>
+</dl>
 </div></section>
 
 <section class="band about view" id="piges" hidden><div class="wrap two">
@@ -292,7 +325,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <p><b>Πώς δουλεύουμε:</b> γράφουμε μόνο ό,τι υπάρχει σε δημοσιευμένη επίσημη πηγή, με link. Όπου η πηγή δεν απαντά, γράφουμε «δεν διευκρινίζεται» και, αν υπάρχει, δίνουμε μια παρόμοια επίσημη πηγή. Δεν βγάζουμε δικά μας συμπεράσματα.</p>
 <ul>
 <li><a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf">Εγχειρίδιο Αλλαγών / Μετατροπών / Προσαρμογών για οχήματα κατηγορίας Μ1</a>, Τμήμα Οδικών Μεταφορών (PDF, 53 σελίδες). Σε κάθε θέμα γράφουμε την παράγραφο και τη σελίδα.</li>
-<li><a href="https://www.mcw.gov.cy/mcw/rtd/rtd.nsf/All/12D58D8350142320C2257824002BE39E?OpenDocument">Έντυπα για αλλαγές / μετατροπές</a>, Τμήμα Οδικών Μεταφορών.</li>
+<li><a href="https://www.mcw.gov.cy/mcw/rtd/rtd.nsf/All/12D58D8350142320C2257824002BE39E?OpenDocument">Σελίδα εντύπων «Αλλαγές / Μετατροπές»</a>, Τμήμα Οδικών Μεταφορών. Στις 7/12/2026 είχε μόνο το ΤΟΜ 130. Τα ΤΟΜ 140–144 είναι στο Παράρτημα Β του εγχειριδίου (σελ. 43–53).</li>
 <li><a href="https://www.cylaw.org/KDP/data/2018_1_90.pdf">Κ.Δ.Π. 90/2018</a>, Επίσημη Εφημερίδα αρ. 5080, 5 Απριλίου 2018, σελ. 501–590. Αντικατέστησε το Πέμπτο Παράρτημα του Κανονισμού 65: πόσο συχνά πάει κάθε όχημα για MOT, τι ελέγχεται και πώς αξιολογείται κάθε αστοχία.</li>
 <li><a href="https://www.mof.gov.cy/mof/gpo/gazette.nsf/5F7ADF88AB3ED1D4C225872C00406A17/$file/5173%2023%207%202019%20PARARTIMA%203o%20MEROS%20I.pdf">Κ.Δ.Π. 254/2019</a>, Επίσημη Εφημερίδα αρ. 5173, 23 Ιουλίου 2019, σελ. 1717–1745. Αντικατέστησε τον Πίνακα Β΄ του Πέμπτου Παραρτήματος, δηλαδή τα σημεία που ελέγχει το MOT και πώς αξιολογούνται. Είναι ο νεότερος πίνακας που βρήκαμε.</li>
 <li>Κ.Δ.Π. 385/2026, Επίσημη Εφημερίδα αρ. 6056, 6 Νοεμβρίου 2026, σελ. 2533–2536: νέος κανόνας για τους συγκεντρωτικούς προβολείς (Κανονισμός 50(10)(γ)). Είναι η πιο πρόσφατη τροποποίηση που βρήκαμε.</li>
