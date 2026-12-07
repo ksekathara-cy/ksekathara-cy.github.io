@@ -63,7 +63,8 @@ a{color:inherit;text-underline-offset:3px}
 .tabs a{flex:none;color:#cfd5da;text-decoration:none;font:600 15.5px "Noto Sans",sans-serif;padding:12px 14px 10px;border-bottom:3px solid transparent;min-height:48px;display:flex;align-items:center}
 .tabs a:hover{color:#fff}
 .tabs a[aria-current=page]{color:#fff;border-bottom-color:#f2a900}
-@media(max-width:480px){.tabs{padding-inline:4px}.tabs a{padding:12px 9px 10px;font-size:14.5px}}
+@media(max-width:480px){.tabs{padding-inline:2px}.tabs a{padding:12px 7px 10px;font-size:14.5px}}
+@media(max-width:360px){.tabs a{padding:12px 5px 10px;font-size:13.5px}}
 .view[hidden]{display:none}
 .grp{margin-bottom:30px}
 .grp[hidden]{display:none}
@@ -96,6 +97,10 @@ ul.quick .m{width:24px;height:24px;border-radius:50%;display:inline-flex;align-i
 .gloss dt{font-weight:800;margin-top:12px}
 .gloss dd{margin:0;color:var(--ink);line-height:1.5}
 .quickbox h3{font-size:19px;margin:0 0 12px}
+.ref{color:var(--mut);font-size:13.5px;white-space:nowrap}
+details.more.mot{margin:0 0 10px;background:var(--card)}
+details.more.mot>summary{color:var(--ink);font-size:17px}
+.muted{color:var(--mut)}
 details.more{border:1px solid var(--line);border-radius:10px;padding:0 12px}
 details.more>summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px;color:var(--mut)}
 details.more[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:10px}
@@ -152,7 +157,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></div>
 
 <nav class="tabs" aria-label="Ενότητες"><div class="tabrow">
-<a href="#auto" data-v="auto">Αυτοκίνητο</a><a href="#moto" data-v="moto">Μοτοσικλέτα</a><a href="#diadikasia" data-v="diadikasia">Τι κάνω</a><a href="#piges" data-v="piges">Πηγές</a>
+<a href="#auto" data-v="auto">Αυτοκίνητο</a><a href="#moto" data-v="moto">Μοτοσικλέτα</a><a href="#mot" data-v="mot">MOT</a><a href="#diadikasia" data-v="diadikasia">Τι κάνω</a><a href="#piges" data-v="piges">Πηγές</a>
 </div></nav>
 
 <div class="view" id="auto">
@@ -226,7 +231,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <li><span class="m m-y">✓</span><span><b>«Επιτρέπεται, με όρους»:</b> συμπληρώνεις το <a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf#page=51">ΤΟΜ 143</a>, το κρατάς στο αυτοκίνητο και ελέγχεται στο επόμενο MOT.</span></li>
 <li><span class="m m-w">!</span><span><b>«Θέλει έγκριση»:</b> <b>πριν</b> την αλλαγή καλείς μηχανολόγο μηχανικό του μητρώου του ΤΟΜ (<a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf#page=46">ΤΟΜ 142Α</a> / <a href="https://www.mcw.gov.cy/mcw/RTD/rtd.nsf/All/A93399B7DE04F42BC225788D001D6809/$file/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CF%8E%CE%BD-%CE%BC%CE%B5%CF%84%CE%B1%CF%84%CF%81%CE%BF%CF%80%CF%8E%CE%BD.pdf#page=49">142Β</a>).</span></li>
 <li><span class="m m-n">✗</span><span><b>«Απαγορεύεται»:</b> δεν γίνεται ούτε με αίτηση.</span></li>
-<li><span class="m m-i">i</span><span><b>MOT αυτοκινήτου:</b> πρώτο 4 χρόνια από τότε που χρησιμοποιήθηκε για πρώτη φορά, μετά κάθε 2. Κόβεσαι αν βρεθεί «μείζων» ή «επικίνδυνη» αστοχία.</span></li>
+<li><span class="m m-i">i</span><span><b>MOT αυτοκινήτου:</b> πρώτο 4 χρόνια από τότε που χρησιμοποιήθηκε για πρώτη φορά, μετά κάθε 2. Κόβεσαι αν βρεθεί «μείζων» ή «επικίνδυνη» αστοχία. <a href="#mot">Τι ελέγχει το MOT</a>.</span></li>
 <li><span class="m m-i">i</span><span><b>Έντυπα και λέξεις που δεν ξέρεις:</b> <a href="#diadikasia" onclick="document.getElementById('entypa').scrollIntoView({behavior:'smooth'});return false">έντυπα ΤΟΜ</a> · <a href="#diadikasia" onclick="document.getElementById('lexeis').scrollIntoView({behavior:'smooth'});return false">τι σημαίνουν οι λέξεις</a>.</span></li>
 <li><span class="m m-i">i</span><span><b>Σε σταμάτησε η Αστυνομία για θόρυβο;</b> <a href="#diadikasia" onclick="document.getElementById('astynomia').scrollIntoView({behavior:'smooth'});return false">Δες τι γίνεται πιο κάτω</a>.</span></li>
 </ul></div>
@@ -319,6 +324,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </dl>
 </div></section>
 
+<section class="band how view" id="mot" hidden><div class="wrap">
+<h2>Τι ελέγχει το MOT</h2>
+<p class="lead">Ό,τι αφορά αλλαγές και μετατροπές, από τον επίσημο πίνακα του MOT. Για κάθε σημείο: σε κόβει ή όχι.</p>
+<div class="quickbox"><h3>Με λίγα λόγια</h3><ul class="quick">
+<li><span class="m m-n">✗</span><span><b>«Μείζων» ή «επικίνδυνη» αστοχία:</b> κόβεσαι. Το αυτοκίνητο κρίνεται «ακατάλληλο».</span></li>
+<li><span class="m m-y">✓</span><span><b>Μόνο «ελάσσων»:</b> περνάς. Το αυτοκίνητο κρίνεται «κατάλληλο».</span></li>
+<li><span class="m m-i">i</span><span><b>Πότε:</b> πρώτο MOT «Τέσσερα χρόνια από την ημερομηνία κατά την οποία χρησιμοποιήθηκαν για πρώτη φορά», μετά κάθε δύο χρόνια.</span></li>
+<li><span class="m m-u">?</span><span><b>Μοτοσικλέτες:</b> ο πίνακας είναι για τα αυτοκίνητα. Ποια σημεία ελέγχονται στις μοτοσικλέτες: δεν διευκρινίζεται.</span></li>
+</ul></div>
+<h3 style="margin-top:1.4rem">Τι σε κόβει, ανά σημείο</h3>
+<p class="muted" style="margin:.2rem 0 .8rem">Πάτα για να ανοίξει. Σε παρένθεση το σημείο του πίνακα.</p>
+<details class="more mot" open><summary>Τζάμια και καθρέφτες</summary><div><ul class="quick"><li><span class="m m-n">✗</span><span>Τζάμι ή μεμβράνη (και ανακλαστική ή χρωματιστή) που δεν πληροί τις απαιτήσεις, στην επιφάνεια που καθαρίζουν οι υαλοκαθαριστήρες ή όταν δεν φαίνονται οι εξωτερικοί καθρέφτες: <b>μείζων</b>. <span class="ref">(3.2β)</span></span></li><li><span class="m m-w">!</span><span>Το ίδιο, έξω από την επιφάνεια των υαλοκαθαριστήρων: <b>ελάσσων</b>. <span class="ref">(3.2β)</span></span></li><li><span class="m m-n">✗</span><span>Λιγότερες από δύο συσκευές για να βλέπεις πίσω: <b>μείζων</b>. <span class="ref">(3.3α)</span></span></li></ul></div></details>
+<details class="more mot"><summary>Φώτα</summary><div><ul class="quick"><li><span class="m m-n">✗</span><span>Προβολέας με φως, θέση, φωτεινότητα ή σήμανση που δεν πληροί τις απαιτήσεις: <b>μείζων</b>. <span class="ref">(4.1.4α)</span></span></li><li><span class="m m-n">✗</span><span>Προϊόντα πάνω στο φανάρι ή στη λάμπα που εμφανώς μειώνουν ή αλλάζουν το φως: <b>μείζων</b>. <span class="ref">(4.1.4β)</span></span></li><li><span class="m m-n">✗</span><span>Λάμπα που δεν ταιριάζει με το φανάρι: <b>μείζων</b>. <span class="ref">(4.1.4γ)</span></span></li><li><span class="m m-n">✗</span><span>Υπέρβαση της μέγιστης επιτρεπόμενης φωτεινότητας μπροστά: <b>μείζων</b>. <span class="ref">(4.1.3α)</span></span></li><li><span class="m m-w">!</span><span>Πίσω φώτα θέσης και φώτα φρένων: μεμβράνη ή προϊόντα πάνω τους, ή φανάρι που δεν πληροί τις απαιτήσεις: <b>ελάσσων</b>. Αν το φως είναι πολύ μειωμένο, ή κόκκινο μπροστά / λευκό πίσω: <b>μείζων</b>. <span class="ref">(4.2.3, 4.3.3)</span></span></li><li><span class="m m-n">✗</span><span>Φλας ή φώτα ομίχλης με χρώμα, θέση ή φωτεινότητα που δεν πληρούν τις απαιτήσεις: <b>μείζων</b>. <span class="ref">(4.4.3, 4.5.4)</span></span></li><li><span class="m m-w">!</span><span>Φως της πινακίδας που φέγγει λευκό απευθείας προς τα πίσω: <b>ελάσσων</b>. <span class="ref">(4.7.1α)</span></span></li></ul></div></details>
+<details class="more mot"><summary>Ζάντες και λάστιχα</summary><div><ul class="quick"><li><span class="m m-n">✗</span><span>Ζάντα με μέγεθος, κατασκευή ή συμβατότητα που δεν πληροί τις απαιτήσεις και επηρεάζει την ασφάλεια: <b>μείζων</b>. <span class="ref">(5.2.2δ)</span></span></li><li><span class="m m-n">✗</span><span>Λάστιχο με μέγεθος, αντοχή φορτίου, σήμα έγκρισης ή κατηγορία ταχύτητας εκτός απαιτήσεων: <b>μείζων</b>. <span class="ref">(5.2.3α)</span></span></li><li><span class="m m-n">✗</span><span>Λάστιχα διαφορετικού μεγέθους ή διαφορετικής δομής στον ίδιο άξονα: <b>μείζων</b>. <span class="ref">(5.2.3β, γ)</span></span></li><li><span class="m m-w">!</span><span>Λάστιχο που τρίβεται σε άλλα μέρη: <b>ελάσσων</b>· αν δεν είναι ασφαλής η οδήγηση: <b>μείζων</b>. <span class="ref">(5.2.3στ)</span></span></li><li><span class="m m-w">!</span><span>Λασπωτήρας που δεν καλύπτει αρκετά το λάστιχο: <b>μείζων</b>. <span class="ref">(6.2.10γ)</span></span></li></ul></div></details>
+<details class="more mot"><summary>Ανάρτηση</summary><div><ul class="quick"><li><span class="m m-n">✗</span><span>Μη ασφαλής τροποποίηση στα ελατήρια ή στους βραχίονες: <b>μείζων</b>. Αν δεν μένει αρκετή απόσταση από άλλα μέρη: <b>επικίνδυνη</b>. <span class="ref">(5.3.1δ, 5.3.3γ)</span></span></li><li><span class="m m-n">✗</span><span>Αερανάρτηση με τροποποίηση που μπορεί να επηρεάσει τη λειτουργία της: <b>μείζων</b>. <span class="ref">(5.3.5β)</span></span></li></ul></div></details>
+<details class="more mot"><summary>Αμάξωμα και καθίσματα</summary><div><ul class="quick"><li><span class="m m-n">✗</span><span>Μη ασφαλής τροποποίηση στο αμάξωμα: <b>μείζων</b>. Αν δεν μένει αρκετή απόσταση από κινητά μέρη ή από το έδαφος: <b>επικίνδυνη</b>. <span class="ref">(6.2.1δ)</span></span></li><li><span class="m m-n">✗</span><span>Προφυλακτήρες ή πλευρική προστασία που εμφανώς δεν πληρούν τις απαιτήσεις: <b>μείζων</b>. <span class="ref">(6.1.4β)</span></span></li><li><span class="m m-w">!</span><span>Καθίσματα που δεν τοποθετήθηκαν σύμφωνα με τις απαιτήσεις: <b>ελάσσων</b>. Περισσότερα καθίσματα από τα επιτρεπόμενα, ή όχι σύμφωνα με την έγκριση: <b>μείζων</b>. <span class="ref">(6.2.6β)</span></span></li></ul></div></details>
+<details class="more mot"><summary>Μηχανή, εξάτμιση, κοντέρ</summary><div><ul class="quick"><li><span class="m m-n">✗</span><span>Τροποποίηση της μονάδας ελέγχου (εγκέφαλου) που επηρεάζει την ασφάλεια ή/και το περιβάλλον: <b>μείζων</b>. <span class="ref">(6.1.9α)</span></span></li><li><span class="m m-n">✗</span><span>Τροποποίηση του κινητήρα που επηρεάζει την ασφάλεια ή/και το περιβάλλον: <b>επικίνδυνη</b>. <span class="ref">(6.1.9β)</span></span></li><li><span class="m m-n">✗</span><span>Παράνομη τροποποίηση του συστήματος μετάδοσης κίνησης: <b>μείζων</b>. <span class="ref">(6.1.7η)</span></span></li><li><span class="m m-n">✗</span><span>Θόρυβος πάνω από τα επιτρεπόμενα επίπεδα, ή σύστημα προστασίας από θόρυβο που λείπει ή είναι καταφανώς τροποποιημένο: <b>μείζων</b>. <span class="ref">(8.1.1)</span></span></li><li><span class="m m-n">✗</span><span>Το σύστημα ελέγχου εκπομπών που τοποθετεί ο κατασκευαστής απουσιάζει ή είναι καταφανώς ελαττωματικό: <b>μείζων</b>. Ισχύει για βενζίνη και ντίζελ. <span class="ref">(8.2.1.1α, 8.2.2.1α)</span></span></li><li><span class="m m-n">✗</span><span>Εμφανής παρέμβαση στο κοντέρ για να δείχνει λιγότερα χιλιόμετρα: <b>μείζων</b>. <span class="ref">(7.11α)</span></span></li></ul></div></details>
+
+<p class="src">Πηγή: <a href="https://www.mof.gov.cy/mof/gpo/gazette.nsf/5F7ADF88AB3ED1D4C225872C00406A17/$file/5173%2023%207%202019%20PARARTIMA%203o%20MEROS%20I.pdf">Κ.Δ.Π. 254/2019</a>, Πέμπτο Παράρτημα, Πίνακας Β΄, σελ. 1728–1741 (σημεία ελέγχου και αξιολόγηση αστοχιών)· Κ.Δ.Π. 90/2018, Πίνακας Α΄ (συχνότητα). Όπου γράφει «δεν πληροί τις απαιτήσεις», ο πίνακας παραπέμπει στις απαιτήσεις έγκρισης του οχήματος και δεν τις αναλύει. Ο πίνακας έχει και άλλα σημεία (φρένα, τιμόνι, ζώνες, σκουριά κλπ.) που δεν αφορούν αλλαγές.</p>
+</div></section>
+
 <section class="band about view" id="piges" hidden><div class="wrap two">
 <div>
 <h2>Από πού τα πήραμε</h2>
@@ -392,10 +418,10 @@ b:"Απαγορεύεται κάθε επέμβαση στο πλαίσιο: σ�
 c:["Εξαίρεση: αλλαγή ολόκληρου αμαξώματος ή πλαισίου, μόνο με καινούργιο ίδιου κατασκευαστή, τύπου, μοντέλου, σειράς και διαστάσεων. Θέλει μηχανολόγο μηχανικό, εξέταση SVA, πλήρες MOT και νέο Πιστοποιητικό Εγγραφής· μέχρι τότε δεν οδηγείς."],
 src:"§3.1 και §3.9, σελ. 10–11 · §4.7, σελ. 27–28"},
 {id:"isxys",n:6,s:["no","warn"],x:690,y:168,t:"Νίτρο, turbo, κινητήρας, tuning",k:"νιτρο προγραμμα τσιπαρισμα τσιπ remap tuning ecu εγκεφαλος τουρμπο turbo supercharger κινητηρας μηχανη ισχυς",
-v:"Νίτρο ΟΧΙ · Κινητήρας ΜΕ ΕΓΚΡΙΣΗ",vs:"",sh:"",q:[["n","Νίτρο ή άλλες χημικές ουσίες για περισσότερη ισχύ: όχι."],["n","Turbo ή supercharger σε κινητήρα που ο κατασκευαστής δεν βγάζει με turbo: όχι."],["n","Κινητήρας άλλου κατασκευαστή, ή tuning του κινητήρα σου: το ΤΟΜ «στο παρόν στάδιο» δεν εγκρίνει."],["w","Ίδιος κινητήρας, ή άλλος του ίδιου κατασκευαστή για το μοντέλο: με διαδικασία και νέο Πιστοποιητικό Εγγραφής. Μέχρι τότε δεν οδηγείς."],["u","Πρόγραμμα / τσιπάρισμα (remap): δεν διευκρινίζεται αν μετρά ως tuning."]],
+v:"Νίτρο ΟΧΙ · Κινητήρας ΜΕ ΕΓΚΡΙΣΗ",vs:"",sh:"",q:[["n","Νίτρο ή άλλες χημικές ουσίες για περισσότερη ισχύ: όχι."],["n","Turbo ή supercharger σε κινητήρα που ο κατασκευαστής δεν βγάζει με turbo: όχι."],["n","Κινητήρας άλλου κατασκευαστή, ή tuning του κινητήρα σου: το ΤΟΜ «στο παρόν στάδιο» δεν εγκρίνει."],["w","Ίδιος κινητήρας, ή άλλος του ίδιου κατασκευαστή για το μοντέλο: με διαδικασία και νέο Πιστοποιητικό Εγγραφής. Μέχρι τότε δεν οδηγείς."],["u","Πρόγραμμα / τσιπάρισμα (remap): δεν διευκρινίζεται αν μετρά ως tuning."],["i","Στο MOT: τροποποίηση της μονάδας ελέγχου (εγκέφαλου) που επηρεάζει την ασφάλεια ή/και το περιβάλλον είναι «μείζων» αστοχία και σε κόβει (Κ.Δ.Π. 254/2019, σημείο 6.1.9)."]],
 b:"Απαγορεύονται: νίτρο ή άλλες χημικές ουσίες που αυξάνουν την ισχύ, μαζί με τα συστήματα ψεκασμού τους· turbo ή supercharger σε κινητήρα που ο κατασκευαστής δεν τον προσφέρει με turbo.",
 c:["Το ΤΟΜ «στο παρόν στάδιο» δεν εγκρίνει κινητήρα άλλου κατασκευαστή, και «το ίδιο ισχύει και στην περίπτωση μετατροπής/ρύθμισης υφιστάμενου κινητήρα (tuning)».","Αν το πρόγραμμα (remap) στον εργοστασιακό εγκέφαλο θεωρείται «tuning»: δεν διευκρινίζεται. Στα περιεχόμενα του εγχειριδίου υπάρχει ο τίτλος «Ηλεκτρονικές μονάδες ελέγχου διαφορετικές από τις εκ κατασκευής» (§3.3), αλλά η ίδια η παράγραφος λείπει από το κείμενο.","Ίδιος ακριβώς κινητήρας (ίδιος κωδικός, κυβισμός, ισχύς, στήριξη): πλήρες MOT, έντυπο ΤΟΜ 141 και νέο Πιστοποιητικό Εγγραφής.","Άλλος κινητήρας που ο κατασκευαστής βάζει σε αυτό το μοντέλο, ή σε νεότερα δικά του μοντέλα: μηχανολόγος μηχανικός του μητρώου του ΤΟΜ, εξέταση Έγκρισης Τύπου Μεμονωμένου Οχήματος (SVA) όπου απαιτείται (για κινητήρα νεότερου μοντέλου πάντα), πλήρες MOT, έντυπα ΤΟΜ 140 και 144, νέο Πιστοποιητικό Εγγραφής. Κινητήρας νεότερου μοντέλου δεν πρέπει να έχει ισχύ πάνω από τη μέγιστη που δίνει ο κατασκευαστής για το μοντέλο.","Turbo διαφορετικού τύπου ή μάρκας: έγκριση με μηχανολόγο μηχανικό. Η ισχύς δεν πρέπει να ξεπερνά τη μέγιστη που δίνει ο κατασκευαστής για το μοντέλο· μετριέται σε δυναμόμετρο.","Μετά από αλλαγή κινητήρα ή turbo δεν οδηγείς μέχρι να εκδοθεί νέο Πιστοποιητικό Εγγραφής. Μετακινείται μόνο με ειδικό όχημα.","Αν αλλάξει ο κυβισμός, μπορεί να χρειαστεί να πληρώσεις διαφορά. Το εγχειρίδιο συστήνει να μάθεις πρώτα το ακριβές ποσό."],
-src:"§3.2, §3.3 (μόνο τίτλος), §3.8, σελ. 10–11 · §4.1, σελ. 12–18 · §4.2, σελ. 19–20 · Παράρτημα Α(ι), σελ. 42"},
+src:"§3.2, §3.3 (μόνο τίτλος), §3.8, σελ. 10–11 · §4.1, σελ. 12–18 · §4.2, σελ. 19–20 · Παράρτημα Α(ι), σελ. 42 · Κ.Δ.Π. 254/2019, σημείο 6.1.9"},
 {id:"exatmisi",n:7,s:["warn"],x:95,y:232,t:"Εξάτμιση",k:"εξατμιση εξαμιση μπουρι καταλυτης θορυβος ντεσιμπελ αστυνομια ακινητοποιηση προστιμο",
 v:"ΜΕ ΕΓΚΡΙΣΗ",vs:"warn",sh:"",q:[["y","Εξάτμιση ίδια με την εργοστασιακή: την αλλάζεις ελεύθερα."],["w","Οποιαδήποτε άλλη εξάτμιση: θέλει έγκριση με μηχανολόγο μηχανικό και έλεγχο στο MOT."],["n","Χωρίς σιγαστήρα, ή χωρίς τον καταλύτη που έχει από το εργοστάσιο: απαγορεύεται."],["n","Θόρυβος πάνω από 101 dB(A) στην ηχομέτρηση: απορρίπτεται."],["i","Αν σε σταματήσουν: εξώδικο €85 και 2 βαθμοί ποινής. Αν βγάζει θόρυβο πάνω από το όριο, μπορεί να σου ζητήσουν να το ακινητοποιήσεις μέχρι να το επαναφέρεις."]],
 b:"Αν βάλεις εξάτμιση ακριβώς ίδιου τύπου με την εργοστασιακή, είναι απλή αντικατάσταση. Για κάθε άλλη αλλαγή (μετατροπή, σωλήνες από άλλο υλικό ή διατομή, άλλα βαρελάκια, μετακίνηση καταλύτη) χρειάζεσαι έγκριση με μηχανολόγο μηχανικό και έλεγχο στο MOT.",
@@ -495,7 +521,7 @@ empty.hidden=shown>0};
 document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;F=b.dataset.f;
 for(const c of document.querySelectorAll(".chip"))c.setAttribute("aria-pressed",c===b?"true":"false");apply()});
 q.addEventListener("input",apply);
-const V=["auto","moto","diadikasia","piges"];
+const V=["auto","moto","mot","diadikasia","piges"];
 const show=()=>{let v=location.hash.slice(1);if(!V.includes(v))v="auto";for(const id of V)document.getElementById(id).hidden=id!==v;for(const a of document.querySelectorAll(".tabs a"))a.setAttribute("aria-current",a.dataset.v===v?"page":"false");return v};
 let cur=show();
 window.addEventListener("hashchange",()=>{const v=show();if(v!==cur)window.scrollTo(0,0);cur=v;if(pend){const t=pend;pend=null;setTimeout(t,30)}});
