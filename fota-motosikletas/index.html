@@ -170,6 +170,8 @@ footer{background:var(--road);color:#cfd5da;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .topics{margin-top:12px;font-size:14px;line-height:1.9}.topics a{color:inherit}
 
+.verdict{position:relative}
+.verdict::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;border-radius:2px;width:100%;background:var(--u,transparent)}
 /* MOTION 1 card opens softly, 2 car drives in once and spots pop, Γ tap ripple + card flash, Ε verdict underline */
 @media(prefers-reduced-motion:no-preference){
 .carbody{animation:drive 1.1s cubic-bezier(.2,.8,.2,1) both}
@@ -191,8 +193,6 @@ details.card[open]>.cbody>ul.quick>li:nth-child(2){animation-delay:.07s}details.
 .seen .verdict::after{animation:ul .55s .15s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes ul{to{width:100%}}
 }
-.verdict{position:relative}
-.verdict::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;border-radius:2px;width:100%;background:var(--u,transparent)}
 </style>
 <style>main .aka+.cards,main h1+.cards{margin-top:18px}.aka{margin:8px 0 0;opacity:.75;font-size:15px}.faq{margin-top:28px}.faq h3{font-size:17px;line-height:1.35;margin:18px 0 4px}.faq p{margin:0}.faq .faqsrc{margin-top:14px;font-size:14px;opacity:.75}.crumb{margin:0 0 14px;font-size:15px}.crumb a{color:inherit}.topics{margin-top:12px;font-size:14px;line-height:1.9}.topics a{color:inherit}.seealso{margin-top:22px}.seealso a{color:inherit}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ksekathara-cy.github.io/#org","name":"Ξεκάθαρα Κύπρος","url":"https://ksekathara-cy.github.io/","email":"ksekatharacy@gmail.com"},{"@type":"WebPage","@id":"https://ksekathara-cy.github.io/fota-motosikletas/","url":"https://ksekathara-cy.github.io/fota-motosikletas/","name":"Επιτρέπονται spot και LED στη μοτοσικλέτα;","description":"Μόνο εργοστασιακά. Μπροστινά φώτα: όπως τα έβαλε ο κατασκευαστής. Spot: απαγορεύονται.","inLanguage":"el","dateModified":"2026-12-09","publisher":{"@id":"https://ksekathara-cy.github.io/#org"},"isPartOf":{"@id":"https://ksekathara-cy.github.io/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ξεκάθαρα Κύπρος","item":"https://ksekathara-cy.github.io/"},{"@type":"ListItem","position":2,"name":"Μοτοσικλέτα","item":"https://ksekathara-cy.github.io/#moto"},{"@type":"ListItem","position":3,"name":"Φώτα μοτοσικλέτας","item":"https://ksekathara-cy.github.io/fota-motosikletas/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Μπορώ να βάλω spot στη μηχανή;","acceptedAnswer":{"@type":"Answer","text":"Μπροστινά φώτα: όπως τα έβαλε ο κατασκευαστής. Spot: απαγορεύονται."}},{"@type":"Question","name":"Πρέπει να έχω τα φώτα αναμμένα τη μέρα;","acceptedAnswer":{"@type":"Answer","text":"Τα μπροστινά φώτα αναμμένα μέρα και νύχτα."}},{"@type":"Question","name":"Μπορώ να βάλω λάμπες LED;","acceptedAnswer":{"@type":"Answer","text":"LED στη θέση εργοστασιακών λαμπών: δεν διευκρινίζεται."}}]}]}</script>
