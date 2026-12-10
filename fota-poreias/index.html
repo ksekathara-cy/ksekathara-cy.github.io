@@ -97,7 +97,7 @@ details[open] .chev{transform:rotate(-135deg);margin-top:11px}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
 .cbody{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;border-top:1px dashed var(--line);padding-top:14px}
 .cbody p{margin:0}
-.verdict{display:inline-block;font:800 14.5px/1.3 "Noto Sans",sans-serif;letter-spacing:.01em;padding:4px 10px;border-radius:7px;margin-top:3px;background:#eceef1;color:var(--ink)}
+.verdict{display:inline-block;font:800 14.5px/1.3 "Noto Sans",sans-serif;letter-spacing:.01em;padding:4px 10px;border-radius:7px;margin-top:3px;background:light-dark(#eceef1,#2a3037);color:var(--ink)}
 .v-ok .verdict{background:var(--okbg);color:var(--ok)}.v-warn .verdict{background:var(--warnbg);color:var(--warn)}.v-no .verdict{background:var(--nobg);color:var(--no)}
 ul.quick{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
 ul.quick li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:16.5px;line-height:1.45}
@@ -169,6 +169,30 @@ code,.mono{overflow-wrap:anywhere}
 footer{background:var(--road);color:#cfd5da;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .topics{margin-top:12px;font-size:14px;line-height:1.9}.topics a{color:inherit}
+
+/* MOTION 1 card opens softly, 2 car drives in once and spots pop, Γ tap ripple + card flash, Ε verdict underline */
+@media(prefers-reduced-motion:no-preference){
+.carbody{animation:drive 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drive{from{transform:translateX(-105%)}to{transform:none}}
+.dash{animation:road .35s linear 3}
+@keyframes road{to{transform:translateX(-120px)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s var(--d) cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.halo{animation-delay:1.9s}
+details.card[open]>.cbody{animation:cin .35s ease-out}
+details.card[open]>.cbody>ul.quick>li{animation:cin .3s both}
+details.card[open]>.cbody>ul.quick>li:nth-child(2){animation-delay:.07s}details.card[open]>.cbody>ul.quick>li:nth-child(3){animation-delay:.14s}details.card[open]>.cbody>ul.quick>li:nth-child(4){animation-delay:.21s}details.card[open]>.cbody>ul.quick>li:nth-child(n+5){animation-delay:.28s}
+@keyframes cin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rip{transform-box:fill-box;transform-origin:center;animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}
+.card.flash{animation:flash 1.8s .35s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(242,169,0,0)}15%{box-shadow:0 0 0 5px rgba(242,169,0,.9)}100%{box-shadow:0 0 0 3px #2f7cf6}}
+.verdict::after{width:0}
+.seen .verdict::after{animation:ul .55s .15s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ul{to{width:100%}}
+}
+.verdict{position:relative}
+.verdict::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;border-radius:2px;width:100%;background:var(--u,transparent)}
 </style>
 <style>main .aka+.cards,main h1+.cards{margin-top:18px}.aka{margin:8px 0 0;opacity:.75;font-size:15px}.faq{margin-top:28px}.faq h3{font-size:17px;line-height:1.35;margin:18px 0 4px}.faq p{margin:0}.faq .faqsrc{margin-top:14px;font-size:14px;opacity:.75}.crumb{margin:0 0 14px;font-size:15px}.crumb a{color:inherit}.topics{margin-top:12px;font-size:14px;line-height:1.9}.topics a{color:inherit}.seealso{margin-top:22px}.seealso a{color:inherit}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ksekathara-cy.github.io/#org","name":"Ξεκάθαρα Κύπρος","url":"https://ksekathara-cy.github.io/","email":"ksekatharacy@gmail.com"},{"@type":"WebPage","@id":"https://ksekathara-cy.github.io/fota-poreias/","url":"https://ksekathara-cy.github.io/fota-poreias/","name":"Επιτρέπεται φιμέ ή χρώμα στα φανάρια του αυτοκινήτου;","description":"ΟΧΙ. Δεν καλύπτεις και δεν αλλάζεις χρώμα στα φώτα πορείας, με κανέναν τρόπο (μεμβράνη, βαφή κλπ.).","inLanguage":"el","dateModified":"2026-12-09","publisher":{"@id":"https://ksekathara-cy.github.io/#org"},"isPartOf":{"@id":"https://ksekathara-cy.github.io/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ξεκάθαρα Κύπρος","item":"https://ksekathara-cy.github.io/"},{"@type":"ListItem","position":2,"name":"Αυτοκίνητο","item":"https://ksekathara-cy.github.io/#auto"},{"@type":"ListItem","position":3,"name":"Κάλυψη ή αλλαγή χρώματος στα φώτα πορείας","item":"https://ksekathara-cy.github.io/fota-poreias/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Μπορώ να βάλω μεμβράνη ή να βάψω τα φανάρια;","acceptedAnswer":{"@type":"Answer","text":"Δεν καλύπτεις και δεν αλλάζεις χρώμα στα φώτα πορείας, με κανέναν τρόπο (μεμβράνη, βαφή κλπ.)."}},{"@type":"Question","name":"Περνώ MOT με καλυμμένα φανάρια;","acceptedAnswer":{"@type":"Answer","text":"Στο MOT κόβεσαι αν έχεις οτιδήποτε πάνω στο φανάρι που κόβει ή αλλάζει το φως."}}]}]}</script>
@@ -186,10 +210,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <p class="crumb"><a href="/#auto">← Όλα τα θέματα για αυτοκίνητο</a></p>
 <h1>Επιτρέπεται φιμέ ή χρώμα στα φανάρια του αυτοκινήτου;</h1>
 <p class="aka">Το ψάχνεις και ως: φιμέ φανάρια, smoked φανάρια, μεμβράνη στα φώτα, βαμμένα φανάρια</p>
-<div class="cards"><details class="card" id="fota" open><summary>
+<div class="cards"><details class="card seen" id="fota" open><summary>
 <span class="sdots"><i class="dot d-no" title="Απαγορεύεται"></i></span>
 <span class="stitle"><span class="num">2</span>Κάλυψη ή αλλαγή χρώματος στα φώτα πορείας</span><span class="chev" aria-hidden="true"></span>
-<span class="sshort v-no"><span class="verdict">ΟΧΙ</span></span></summary>
+<span class="sshort v-no"><span class="verdict" style="--u:#e0362c">ΟΧΙ</span></span></summary>
 <div class="cbody">
 <ul class="quick"><li><span class="m m-n" aria-label="Όχι">✗</span><span>Δεν καλύπτεις και δεν αλλάζεις χρώμα στα φώτα πορείας, με κανέναν τρόπο (μεμβράνη, βαφή κλπ.).</span></li><li><span class="m m-i" aria-label="Καλό να ξέρεις">i</span><span>Στο MOT κόβεσαι αν έχεις οτιδήποτε πάνω στο φανάρι που κόβει ή αλλάζει το φως.</span></li></ul>
 <details class="more"><summary>Γιατί: όλες οι λεπτομέρειες και ο νόμος</summary><div>

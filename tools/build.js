@@ -74,10 +74,11 @@ ${footer}
 </html>
 `;
 
-const cardHTML = x => `<details class="card" id="${x.id}" open><summary>
+const C = { ok: "#1fae5b", warn: "#f2a900", no: "#e0362c" };
+const cardHTML = x => `<details class="card seen" id="${x.id}" open><summary>
 <span class="sdots">${x.s.map(s => `<i class="dot d-${s}" title="${L[s]}"></i>`).join("")}</span>
 <span class="stitle"><span class="num">${x.n}</span>${esc(x.t)}</span><span class="chev" aria-hidden="true"></span>
-<span class="sshort ${x.vs ? "v-" + x.vs : ""}">${x.v ? `<span class="verdict">${esc(x.v)}</span>` : ""}${esc(x.sh)}</span></summary>
+<span class="sshort ${x.vs ? "v-" + x.vs : ""}">${x.v ? `<span class="verdict" style="--u:${x.s.length > 1 ? `linear-gradient(90deg,${C[x.s[0]]} 50%,${C[x.s[1]]} 50%)` : C[x.s[0]] || "#888"}">${esc(x.v)}</span>` : ""}${esc(x.sh)}</span></summary>
 <div class="cbody">
 ${x.q ? `<ul class="quick">${x.q.map(([m, t]) => `<li><span class="m m-${m}" aria-label="${QL[m]}">${QM[m]}</span><span>${esc(t)}</span></li>`).join("")}</ul>
 <details class="more"><summary>Γιατί: όλες οι λεπτομέρειες και ο νόμος</summary><div>` : ""}
