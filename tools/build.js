@@ -55,6 +55,9 @@ const head = ({ title, desc, url }) => `<!DOCTYPE html>
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16191c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 ${style}
@@ -115,7 +118,7 @@ const answer = (x, a) => [].concat(a).map(r => {
   if (typeof r === "string") { const t = x.c.find(c => c.startsWith(r.slice(2))); if (!t) throw new Error(x.id + ": δεν βρέθηκε " + r); return t; }
   if (!x.q[r]) throw new Error(x.id + ": δεν υπάρχει γραμμή " + r); return x.q[r][1];
 }).join(" ");
-const ORG = { "@type": "Organization", "@id": SITE + "/#org", name: "Ξεκάθαρα Κύπρος", url: SITE + "/", email: "ksekatharacy@gmail.com" };
+const ORG = { "@type": "Organization", "@id": SITE + "/#org", name: "Ξεκάθαρα Κύπρος", url: SITE + "/", email: "ksekatharacy@gmail.com", logo: SITE + "/icon-512.png" };
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
 const urls = [[SITE + "/", "1.0"]];
@@ -174,7 +177,7 @@ fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSite
 const homeTitle = "Τι επιτρέπεται να αλλάξεις στο αυτοκίνητο και στη μοτοσικλέτα στην Κύπρο | Ξεκάθαρα Κύπρος";
 const homeDesc = "Φιμέ, φώτα, εξάτμιση, ζάντες, χαμήλωμα, MOT: τι επιτρέπεται, τι θέλει έγκριση από το ΤΟΜ και τι απαγορεύεται. Με απλά λόγια και με την επίσημη πηγή.";
 const seo = `<!--seo-->\n` + head({ title: homeTitle, desc: homeDesc, url: SITE + "/" })
-  .split("\n").filter(l => /<meta name="description"|<link rel="canonical"|og:|twitter:|theme-color/.test(l)).join("\n")
+  .split("\n").filter(l => /<meta name="description"|<link rel="canonical"|og:|twitter:|theme-color|rel="icon"|apple-touch-icon/.test(l)).join("\n")
   .replace('content="article"', 'content="website"') + '\n' + ld({ "@context": "https://schema.org", "@graph": [ORG, { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "Ξεκάθαρα Κύπρος", inLanguage: "el", publisher: { "@id": SITE + "/#org" } }] }) + `\n<!--/seo-->`;
 h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(homeTitle)}</title>`);
 h = /<!--seo-->/.test(h) ? h.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, seo) : h.replace("</title>", "</title>\n" + seo);
