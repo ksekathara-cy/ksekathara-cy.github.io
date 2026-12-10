@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Φώτα μοτοσικλέτας στην Κύπρο: Μόνο εργοστασιακά | Ξεκάθαρα Κύπρος</title>
+<meta name="description" content="Μόνο εργοστασιακά. Μπροστινά φώτα: όπως τα έβαλε ο κατασκευαστής. Spot: απαγορεύονται.">
+<link rel="canonical" href="https://ksekathara-cy.github.io/fota-motosikletas/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ξεκάθαρα Κύπρος">
+<meta property="og:locale" content="el_GR">
+<meta property="og:title" content="Φώτα μοτοσικλέτας στην Κύπρο: Μόνο εργοστασιακά | Ξεκάθαρα Κύπρος">
+<meta property="og:description" content="Μόνο εργοστασιακά. Μπροστινά φώτα: όπως τα έβαλε ο κατασκευαστής. Spot: απαγορεύονται.">
+<meta property="og:url" content="https://ksekathara-cy.github.io/fota-motosikletas/">
+<meta property="og:image" content="https://ksekathara-cy.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16191c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, civic: calm, exact, written for drivers not lawyers
+   IDEA the traffic light and the road: every rule is green, amber or red
+   PICTURE a car on the road with numbered spots coloured by status; tap a spot, get the rule
+   COLOUR asphalt band, white page, signal green / amber / red as the only working colours
+   TYPE Commissioner (display) + Noto Sans (text), both with Greek
+   LAYOUT laptop: title across top of the asphalt band, car full width beneath; phone: title, car, filters, cards in one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121518);--ink:light-dark(#16191c,#eef1f3);--mut:light-dark(#4d555c,#a9b2b9);
+--line:light-dark(#dfe3e6,#2a3036);--card:light-dark(#ffffff,#181c20);--soft:light-dark(#f3f5f6,#1b2024);
+--road:#22272c;--road2:#2c3238;--mark:#f4f4f2;
+--ok:light-dark(#0f8a43,#3cc47a);--warn:light-dark(#a86a00,#f2b233);--no:light-dark(#c7241c,#ff6b61);
+--okbg:light-dark(#e4f5ea,#12301f);--warnbg:light-dark(#fff2d6,#33280f);--nobg:light-dark(#fde6e4,#3a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Commissioner,"Noto Sans",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.notice{background:var(--soft);border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45;padding:8px max(5vw,16px)}
+.notice .wrap{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+.notice b{font-weight:700}
+.brand{font-family:Commissioner,sans-serif;font-weight:800}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.mail code{font:600 16px "Noto Sans",sans-serif;background:var(--soft);padding:8px 12px;border-radius:8px;border:1px solid var(--line)}
+.btn{font:600 15px "Noto Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.hero{background:var(--road);color:#fff;padding-bottom:0}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:17ch}
+.hero p{color:#cfd5da;max-width:62ch;margin:14px 0 0}
+.fig{position:relative;margin-top:clamp(14px,3vw,30px)}
+.fig svg{display:block;width:100%;height:auto}
+.view,#astynomia,#entypa,#lexeis,.card{scroll-margin-top:64px}
+.spot{cursor:pointer}
+.spot circle.r{stroke:#fff;stroke-width:3}
+.spot text{font:700 17px Commissioner,sans-serif;fill:#fff;pointer-events:none}
+.spot:hover circle.r,.spot:focus circle.r{stroke-width:5}
+.spot:focus{outline:none}
+.spot:focus-visible circle.r{stroke:#ffe14d;stroke-width:6}
+.halo{transform-box:fill-box;transform-origin:center;animation:p 2.4s ease-out 3}
+@keyframes p{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(2.2)}}
+@media(prefers-reduced-motion:reduce){.halo{animation:none;opacity:0}}
+.keyrow{display:flex;flex-wrap:wrap;gap:10px 22px;padding:14px 0 18px;font-size:14px;color:#dfe4e8}
+.keyrow span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+.d-ok{background:#1fae5b}.d-warn{background:#f2a900}.d-no{background:#e0362c}
+.tools{position:static;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chipsrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chip{flex:none}
+@media(max-width:600px){.chipsrow{margin-inline:-2px}#q{flex-basis:100%}}
+.tabs{position:sticky;top:0;z-index:6;background:var(--road);border-bottom:1px solid #000;padding-inline:max(5vw,8px)}
+.tabrow{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#cfd5da;text-decoration:none;font:600 15.5px "Noto Sans",sans-serif;padding:12px 14px 10px;border-bottom:3px solid transparent;min-height:48px;display:flex;align-items:center}
+.tabs a:hover{color:#fff}
+.tabs a[aria-current=page]{color:#fff;border-bottom-color:#f2a900}
+@media(max-width:480px){.tabs{padding-inline:2px}.tabs a{padding:12px 7px 10px;font-size:14.5px}}
+@media(max-width:360px){.tabs a{padding:12px 5px 10px;font-size:13.5px}}
+.view[hidden]{display:none}
+.grp{margin-bottom:30px}
+.grp[hidden]{display:none}
+.grp h2{font-size:clamp(21px,2.6vw,26px);margin:0 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gc{font:600 14px "Noto Sans",sans-serif;color:var(--mut)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:760px){.list{grid-template-columns:minmax(0,1fr)}}
+details.card{padding:0;gap:0;display:block}
+details.card>summary{list-style:none;cursor:pointer;padding:15px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 12px;align-items:start;min-height:48px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary:focus-visible{outline:3px solid #2f7cf6;outline-offset:-3px;border-radius:14px}
+.sdots{display:flex;gap:4px;padding-top:5px;grid-row:span 2}
+.stitle{font:700 18px/1.25 Commissioner,"Noto Sans",sans-serif;letter-spacing:-.01em}
+.stitle .num{font-size:14px;color:var(--mut);margin-right:6px}
+.sshort{grid-column:2;color:var(--mut);font-size:15px;line-height:1.45}
+.chev{width:10px;height:10px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg);margin:7px 4px 0;transition:transform .2s}
+details[open] .chev{transform:rotate(-135deg);margin-top:11px}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
+.cbody{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;border-top:1px dashed var(--line);padding-top:14px}
+.cbody p{margin:0}
+.verdict{display:inline-block;font:800 14.5px/1.3 "Noto Sans",sans-serif;letter-spacing:.01em;padding:4px 10px;border-radius:7px;margin-top:3px;background:#eceef1;color:var(--ink)}
+.v-ok .verdict{background:var(--okbg);color:var(--ok)}.v-warn .verdict{background:var(--warnbg);color:var(--warn)}.v-no .verdict{background:var(--nobg);color:var(--no)}
+ul.quick{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+ul.quick li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:16.5px;line-height:1.45}
+ul.quick .m{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 14px "Noto Sans",sans-serif;color:#fff}
+.m-u{background:#fff;color:#5b6472!important;border:2px solid #9aa1ab}
+.m-y{background:var(--ok)}.m-n{background:var(--no)}.m-w{background:var(--warn)}.m-i{background:#5b6472}
+.quickbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;margin:14px 0 18px}
+.gloss{margin:0;display:grid;gap:4px}
+.gloss dt{font-weight:800;margin-top:12px}
+.gloss dd{margin:0;color:var(--ink);line-height:1.5}
+.quickbox h3{font-size:19px;margin:0 0 12px}
+.ref{color:var(--mut);font-size:13.5px;white-space:nowrap}
+details.more.mot{margin:0 0 10px;background:var(--card)}
+details.more.mot>summary{color:var(--ink);font-size:17px}
+.muted{color:var(--mut)}
+.suggest{background:light-dark(#fff8e6,#2a2410);border-top:1px solid light-dark(#f0dca6,#4a3c14);color:var(--ink)}
+.suggest .wrap{display:flex;flex-direction:column;gap:12px;padding-block:22px}
+.sbox{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sbox h2{font-size:21px;margin:0 0 4px}.sbox p{margin:0;max-width:60ch}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:#f2a900;color:#1b1b1b;font:800 17px "Noto Sans",sans-serif;text-decoration:none;box-shadow:0 2px 0 #c48700}
+.sbtn:hover{background:#ffb81c}
+@media(max-width:480px){.sbtn{width:100%}}
+details.ztisate{background:var(--card)}
+.nlink{font-weight:700}
+details.more{border:1px solid var(--line);border-radius:10px;padding:0 12px}
+details.more>summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px;color:var(--mut)}
+details.more[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:10px}
+details.more>div{display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
+.cbody ul{margin:0;padding-left:20px}
+.vhead{padding-bottom:8px}
+.vhead h1{font-size:clamp(30px,4.4vw,44px);max-width:20ch}
+.vhead p{color:var(--mut);max-width:64ch;margin:12px 0 0}
+.chip{font:600 15px "Noto Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #2f7cf6;outline-offset:2px}
+.chip .n{font-variant-numeric:tabular-nums;opacity:.75}
+#q{flex:1 1 220px;font:16px "Noto Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:84px}
+.card.hit{box-shadow:0 0 0 3px #2f7cf6}
+.card h3{font-size:22px;font-weight:700;display:flex;gap:12px;align-items:baseline}
+.card h3 .num{font-size:15px;color:var(--mut);font-weight:700;flex:none}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.b{font:700 13.5px "Noto Sans",sans-serif;padding:4px 10px;border-radius:6px;display:inline-flex;gap:6px;align-items:center}
+.b-ok{background:var(--okbg);color:var(--ok)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-no{background:var(--nobg);color:var(--no)}
+.short{font-weight:600;font-size:17px;margin:0}
+.card p{margin:0}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:3px 0}
+.src{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--mut)}
+.empty{padding:30px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+.how{background:var(--soft);border-block:1px solid var(--line)}
+.how h2,.about h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.how .lead{color:var(--mut);max-width:64ch;margin:0 0 22px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;border-top:6px solid var(--c)}
+.col h3{font-size:20px;margin-bottom:10px}
+.col ol{margin:0;padding-left:20px}
+.col li{margin:6px 0}
+.about .two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.about .two{grid-template-columns:minmax(0,1fr)}}
+.about ul{padding-left:20px}
+.about li{margin:6px 0}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card)}
+.box h3{font-size:19px;margin-bottom:6px}
+code,.mono{overflow-wrap:anywhere}
+footer{background:var(--road);color:#cfd5da;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.topics{margin-top:12px;font-size:14px;line-height:1.9}.topics a{color:inherit}
+</style>
+<style>main h1+.cards{margin-top:18px}.crumb{margin:0 0 14px;font-size:15px}.crumb a{color:inherit}.topics{margin-top:12px;font-size:14px;line-height:1.9}.topics a{color:inherit}.seealso{margin-top:22px}.seealso a{color:inherit}</style>
+</head>
+<body>
+<div class="notice"><div class="wrap">
+<span><b class="brand">Ξεκάθαρα Κύπρος</b> · Εθελοντική σελίδα, όχι κρατική. Αν κάτι διαφέρει, ισχύει η επίσημη πηγή κάθε θέματος.</span>
+<span>Ελέγχθηκε: 9/12/2026 · <a class="nlink" href="https://docs.google.com/forms/d/e/1FAIpQLScpPf2h2QjNWmGIYCznnGMSjIihradZsB8s9DAxC291zm0vlg/viewform" target="_blank" rel="noopener">Πρότεινε θέμα</a></span>
+</div></div>
+<nav class="tabs" aria-label="Ενότητες"><div class="tabrow">
+<a href="/#auto">Αυτοκίνητο</a><a href="/#moto">Μοτοσικλέτα</a><a href="/mot/">MOT</a><a href="/ti-kano/">Τι κάνω</a><a href="/#piges">Πηγές</a>
+</div></nav>
+
+<main class="band"><div class="wrap">
+<p class="crumb"><a href="/#moto">← Όλα τα θέματα για μοτοσικλέτα</a></p>
+<h1>Φώτα μοτοσικλέτας στην Κύπρο: τι επιτρέπεται</h1>
+<div class="cards"><details class="card" id="m-fota" open><summary>
+<span class="sdots"><i class="dot d-no" title="Απαγορεύεται"></i></span>
+<span class="stitle"><span class="num">Β</span>Φώτα μοτοσικλέτας</span><span class="chev" aria-hidden="true"></span>
+<span class="sshort v-no"><span class="verdict">Μόνο εργοστασιακά</span></span></summary>
+<div class="cbody">
+<ul class="quick"><li><span class="m m-n" aria-label="Όχι">✗</span><span>Μπροστινά φώτα: όπως τα έβαλε ο κατασκευαστής. Spot: απαγορεύονται.</span></li><li><span class="m m-i" aria-label="Καλό να ξέρεις">i</span><span>Τα μπροστινά φώτα αναμμένα μέρα και νύχτα.</span></li><li><span class="m m-u" aria-label="Δεν διευκρινίζεται">?</span><span>LED στη θέση εργοστασιακών λαμπών: δεν διευκρινίζεται.</span></li></ul>
+<details class="more"><summary>Γιατί: όλες οι λεπτομέρειες και ο νόμος</summary><div>
+<p>Ο νόμος λέει ότι η μοτοσικλέτα πρέπει να έχει τα μπροστινά φώτα όπως τα έβαλε ο κατασκευαστής, και πίσω φανάρι. Από τις 6/11/2026 απαγορεύονται οι προβολείς spot σε όλα τα οχήματα («απαγορεύεται η εγκατάσταση, διατήρηση ή χρήση οποιουδήποτε συγκεντρωτικού προβολέα»), εκτός από αστυνομία, πυροσβεστική, ασθενοφόρα και φορτηγά (Κ.Δ.Π. 385/2026).</p>
+<ul><li>Τα μπροστινά φώτα της μοτοσικλέτας πρέπει να είναι αναμμένα μέρα και νύχτα.</li><li>Λάμπες LED στη θέση των εργοστασιακών: για μοτοσικλέτες δεν διευκρινίζεται.</li></ul>
+</div></details>
+<div class="src">Πηγή: Κανονισμός 50(10) · <a href="/#piges">Βρήκες λάθος;</a></div>
+</div></details></div>
+<p class="seealso"><b>Δες και:</b> <a href="/mot-motosikletas/">MOT για μοτοσικλέτες</a> · <a href="/exatmisi-motosikletas/">Εξάτμιση μοτοσικλέτας</a> · <a href="/metatropes-motosikletas/">Μηχανή, φρένα, πλαίσιο και άλλα</a></p>
+</div></main>
+
+<section class="band suggest" id="protaseis"><div class="wrap">
+<div class="sbox">
+<div>
+<h2>Θες να προσθέσουμε κάτι;</h2>
+<p>Πες μας ποιο θέμα θέλεις να βρίσκεις εδώ, ή αν είδες κάτι λάθος. Παίρνει ένα λεπτό, δεν χρειάζεται λογαριασμός. Μη γράφεις προσωπικά στοιχεία.</p>
+</div>
+<a class="sbtn" href="https://docs.google.com/forms/d/e/1FAIpQLScpPf2h2QjNWmGIYCznnGMSjIihradZsB8s9DAxC291zm0vlg/viewform" target="_blank" rel="noopener">Πρότεινε θέμα</a>
+</div>
+<details class="more ztisate"><summary>Τι ζητήσατε μέχρι τώρα</summary><div>
+<p style="margin:0">Εδώ γράφουμε τα θέματα που μας προτείνατε και τι γίνεται με το καθένα, χωρίς ονόματα. Δεν έχουμε ακόμα προτάσεις. Η πρώτη μπορεί να είναι η δική σου.</p>
+<ul class="quick" id="zlist"></ul>
+</div></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<span><b class="brand">Ξεκάθαρα Κύπρος</b> · Εθελοντική, μη κερδοσκοπική πρωτοβουλία. ksekatharacy@gmail.com</span>
+<span>Δεν είναι νομική συμβουλή. ΤΟΜ: 22807000 · roadtransport@rtd.mcw.gov.cy</span>
+<nav class="topics" aria-label="Όλα τα θέματα"><b>Θέματα:</b> <a href="/fime-tzamia/">Φιμέ τζάμια</a> · <a href="/fota-poreias/">Κάλυψη ή αλλαγή χρώματος στα φώτα πορείας</a> · <a href="/provoleis-spot/">Πρόσθετοι προβολείς</a> · <a href="/bullbar/">Ράβδοι στον μπροστινό προφυλακτήρα</a> · <a href="/plaisio-vaos/">Πλαίσιο (σασί) και βάρος</a> · <a href="/nitro-turbo-tuning/">Νίτρο, turbo, κινητήρας, tuning</a> · <a href="/exatmisi/">Εξάτμιση</a> · <a href="/kivotio-taxytiton/">Κιβώτιο ταχυτήτων και διαφορικό</a> · <a href="/allagi-xromatos/">Αλλαγή χρώματος</a> · <a href="/zantes-lastixa/">Ζάντες και λάστιχα</a> · <a href="/anartisi-xamilwma/">Ανάρτηση, χαμήλωμα, ανύψωση</a> · <a href="/aerotomes-grilies/">Αεροτομές, γρίλιες, εξωτερικά</a> · <a href="/kathismata-ixosystima/">Καθίσματα, ηχοσύστημα, εσωτερικά</a> · <a href="/filtro-aera/">Φίλτρο αέρα</a> · <a href="/mot-motosikletas/">MOT για μοτοσικλέτες</a> · <a href="/fota-motosikletas/">Φώτα μοτοσικλέτας</a> · <a href="/exatmisi-motosikletas/">Εξάτμιση μοτοσικλέτας</a> · <a href="/metatropes-motosikletas/">Μηχανή, φρένα, πλαίσιο και άλλα</a> · <a href="/mot/">MOT αυτοκινήτου</a> · <a href="/ti-kano/">Τι κάνω</a></nav></div></footer>
+</body>
+</html>
