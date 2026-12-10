@@ -58,6 +58,7 @@ const head = ({ title, desc, url }) => `<!DOCTYPE html>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 ${style}
@@ -165,6 +166,16 @@ for (const [id, sl, title] of EXTRA) {
   write(sl, head({ title: `${title} | Ξεκάθαρα Κύπρος`, desc: cut(text.slice(h2.length).trim(), 158), url: `${SITE}/${sl}/` }).replace("</head>", ld({ "@context": "https://schema.org", "@graph": [ORG, { "@type": "WebPage", "@id": `${SITE}/${sl}/`, url: `${SITE}/${sl}/`, name: title, inLanguage: "el", dateModified: lastmod, publisher: { "@id": SITE + "/#org" } }, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Ξεκάθαρα Κύπρος", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: title.split(";")[0].split(":")[0], item: `${SITE}/${sl}/` }] }] }) + "\n</head>") + "\n<main>\n" + v + "\n</main>\n" + tail);
 }
 
+// ---- σελίδα «δεν βρέθηκε» (GitHub Pages τη δείχνει μόνη της)
+fs.writeFileSync(path.join(ROOT, "404.html"), head({ title: "Δεν βρέθηκε η σελίδα | Ξεκάθαρα Κύπρος", desc: "Η σελίδα που ζήτησες δεν υπάρχει.", url: SITE + "/404.html" }).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"') + `
+<main class="band"><div class="wrap" style="text-align:center;padding-block:40px">
+<img src="/favicon.svg" width="96" height="96" alt="" style="display:block;margin:0 auto 18px;border-radius:22px">
+<h1>Δεν βρήκαμε αυτή τη σελίδα</h1>
+<p>Μπορεί το link να είναι λάθος ή να άλλαξε. Δοκίμασε από την αρχή.</p>
+<p style="margin-top:22px"><a class="sbtn" href="/">Πήγαινε στην αρχική</a></p>
+</div></main>
+` + tail);
+
 // ---- sitemap, robots
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -177,7 +188,7 @@ fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSite
 const homeTitle = "Τι επιτρέπεται να αλλάξεις στο αυτοκίνητο και στη μοτοσικλέτα στην Κύπρο | Ξεκάθαρα Κύπρος";
 const homeDesc = "Φιμέ, φώτα, εξάτμιση, ζάντες, χαμήλωμα, MOT: τι επιτρέπεται, τι θέλει έγκριση από το ΤΟΜ και τι απαγορεύεται. Με απλά λόγια και με την επίσημη πηγή.";
 const seo = `<!--seo-->\n` + head({ title: homeTitle, desc: homeDesc, url: SITE + "/" })
-  .split("\n").filter(l => /<meta name="description"|<link rel="canonical"|og:|twitter:|theme-color|rel="icon"|apple-touch-icon/.test(l)).join("\n")
+  .split("\n").filter(l => /<meta name="description"|<link rel="canonical"|og:|twitter:|theme-color|rel="icon"|apple-touch-icon|rel="manifest"/.test(l)).join("\n")
   .replace('content="article"', 'content="website"') + '\n' + ld({ "@context": "https://schema.org", "@graph": [ORG, { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "Ξεκάθαρα Κύπρος", inLanguage: "el", publisher: { "@id": SITE + "/#org" } }] }) + `\n<!--/seo-->`;
 h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(homeTitle)}</title>`);
 h = /<!--seo-->/.test(h) ? h.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, seo) : h.replace("</title>", "</title>\n" + seo);
