@@ -58,7 +58,8 @@ a{color:inherit;text-underline-offset:3px}
 .hero p{color:#cfd5da;max-width:62ch;margin:14px 0 0}
 .fig{position:relative;margin-top:clamp(14px,3vw,30px)}
 .fig svg{display:block;width:100%;height:auto}
-.view,#astynomia,#entypa,#lexeis,.card{scroll-margin-top:64px}
+.view,#astynomia,#entypa,#lexeis,#pws,.card{scroll-margin-top:64px}
+.jumps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.jump{display:inline-block;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card,#fff);color:inherit;font-weight:700;font-size:15px;text-decoration:none;line-height:1.3}.jump:hover,.jump:focus-visible{border-color:currentColor}
 .spot{cursor:pointer}
 .spot circle.r{stroke:#fff;stroke-width:3}
 .spot text{font:700 17px Commissioner,sans-serif;fill:#fff;pointer-events:none}
@@ -71,7 +72,7 @@ a{color:inherit;text-underline-offset:3px}
 .keyrow{display:flex;flex-wrap:wrap;gap:10px 22px;padding:14px 0 18px;font-size:14px;color:#dfe4e8}
 .keyrow span{display:inline-flex;align-items:center;gap:8px}
 .dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
-.d-ok{background:#1fae5b}.d-warn{background:#f2a900}.d-no{background:#e0362c}
+.d-ok{background:#1fae5b}.d-r{background:#1fae5b}.d-d{background:#f2a900}.d-warn{background:#f2a900}.d-no{background:#e0362c}
 .tools{position:static;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
 .tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .chipsrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
@@ -210,7 +211,7 @@ details.card[open]>.cbody>ul.quick>li:nth-child(2){animation-delay:.07s}details.
 <span>Ελέγχθηκε: 9/12/2026 · <a class="nlink" href="https://docs.google.com/forms/d/e/1FAIpQLScpPf2h2QjNWmGIYCznnGMSjIihradZsB8s9DAxC291zm0vlg/viewform" target="_blank" rel="noopener">Πρότεινε θέμα</a></span>
 </div></div>
 <nav class="tabs" aria-label="Ενότητες"><div class="tabrow">
-<a href="/#auto">Αυτοκίνητο</a><a href="/#moto">Μοτοσικλέτα</a><a href="/mot/">MOT</a><a href="/ti-kano/">Τι κάνω</a><a href="/#piges">Πηγές</a>
+<a href="/#auto">Αυτοκίνητο</a><a href="/#moto">Μοτοσικλέτα</a><a href="/patini/">Πατίνι</a><a href="/mot/">MOT</a><a href="/dikaiomata/">Δικαιώματα</a><a href="/#piges">Πηγές</a>
 </div></nav>
 
 <main class="band"><div class="wrap">
@@ -256,6 +257,6 @@ details.card[open]>.cbody>ul.quick>li:nth-child(2){animation-delay:.07s}details.
 <footer class="band"><div class="wrap">
 <span><img class="flogo" src="/favicon.svg" width="28" height="28" alt=""><b class="brand">Ξεκάθαρα Κύπρος</b> · Εθελοντική, μη κερδοσκοπική πρωτοβουλία. ksekatharacy@gmail.com</span>
 <span>Δεν είναι νομική συμβουλή. ΤΟΜ: 22807000 · roadtransport@rtd.mcw.gov.cy</span>
-<nav class="topics" aria-label="Όλα τα θέματα"><b>Θέματα:</b> <a href="/fime-tzamia/">Φιμέ τζάμια</a> · <a href="/fota-poreias/">Κάλυψη ή αλλαγή χρώματος στα φώτα πορείας</a> · <a href="/provoleis-spot/">Πρόσθετοι προβολείς</a> · <a href="/bullbar/">Ράβδοι στον μπροστινό προφυλακτήρα</a> · <a href="/plaisio-vaos/">Πλαίσιο (σασί) και βάρος</a> · <a href="/nitro-turbo-tuning/">Νίτρο, turbo, κινητήρας, tuning</a> · <a href="/exatmisi/">Εξάτμιση</a> · <a href="/kivotio-taxytiton/">Κιβώτιο ταχυτήτων και διαφορικό</a> · <a href="/allagi-xromatos/">Αλλαγή χρώματος</a> · <a href="/zantes-lastixa/">Ζάντες και λάστιχα</a> · <a href="/anartisi-xamilwma/">Ανάρτηση, χαμήλωμα, ανύψωση</a> · <a href="/aerotomes-grilies/">Αεροτομές, γρίλιες, εξωτερικά</a> · <a href="/kathismata-ixosystima/">Καθίσματα, ηχοσύστημα, εσωτερικά</a> · <a href="/filtro-aera/">Φίλτρο αέρα</a> · <a href="/mot-motosikletas/">MOT για μοτοσικλέτες</a> · <a href="/fota-motosikletas/">Φώτα μοτοσικλέτας</a> · <a href="/exatmisi-motosikletas/">Εξάτμιση μοτοσικλέτας</a> · <a href="/metatropes-motosikletas/">Μηχανή, φρένα, πλαίσιο και άλλα</a> · <a href="/mot/">MOT αυτοκινήτου</a> · <a href="/ti-kano/">Τι κάνω: έντυπα και πρόστιμα</a></nav></div></footer>
+<nav class="topics" aria-label="Όλα τα θέματα"><b>Θέματα:</b> <a href="/fime-tzamia/">Φιμέ τζάμια</a> · <a href="/fota-poreias/">Κάλυψη ή αλλαγή χρώματος στα φώτα πορείας</a> · <a href="/provoleis-spot/">Πρόσθετοι προβολείς</a> · <a href="/bullbar/">Ράβδοι στον μπροστινό προφυλακτήρα</a> · <a href="/plaisio-vaos/">Πλαίσιο (σασί) και βάρος</a> · <a href="/nitro-turbo-tuning/">Νίτρο, turbo, κινητήρας, tuning</a> · <a href="/exatmisi/">Εξάτμιση</a> · <a href="/kivotio-taxytiton/">Κιβώτιο ταχυτήτων και διαφορικό</a> · <a href="/allagi-xromatos/">Αλλαγή χρώματος</a> · <a href="/zantes-lastixa/">Ζάντες και λάστιχα</a> · <a href="/anartisi-xamilwma/">Ανάρτηση, χαμήλωμα, ανύψωση</a> · <a href="/aerotomes-grilies/">Αεροτομές, γρίλιες, εξωτερικά</a> · <a href="/kathismata-ixosystima/">Καθίσματα, ηχοσύστημα, εσωτερικά</a> · <a href="/filtro-aera/">Φίλτρο αέρα</a> · <a href="/mot-motosikletas/">MOT για μοτοσικλέτες</a> · <a href="/fota-motosikletas/">Φώτα μοτοσικλέτας</a> · <a href="/exatmisi-motosikletas/">Εξάτμιση μοτοσικλέτας</a> · <a href="/metatropes-motosikletas/">Μηχανή, φρένα, πλαίσιο και άλλα</a> · <a href="/mot/">MOT αυτοκινήτου</a> · <a href="/dikaiomata/">Δικαιώματα με την Αστυνομία</a> · <a href="/patini/">Ηλεκτρικό πατίνι</a></nav></div></footer>
 </body>
 </html>
