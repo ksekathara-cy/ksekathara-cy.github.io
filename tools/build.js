@@ -25,6 +25,8 @@ const cut = (t, n) => t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n - 1)) 
 const between = (a, b) => { const i = h.indexOf(a), j = h.indexOf(b, i); if (i < 0 || j < 0) throw new Error("Δεν βρέθηκε " + a); return h.slice(i, j + b.length); };
 
 const checked = (h.match(/Ελέγχθηκε: (\d+)\/(\d+)\/(\d{4})/) || []);
+// Σελίδες που άλλαξε το περιεχόμενό τους μετά τον τελευταίο γενικό έλεγχο (ΕΕΕΕ-ΜΜ-ΗΗ)
+const MOD = { "": "2026-12-17", patini: "2026-12-17", dikaiomata: "2026-12-17" };
 const lastmod = checked.length ? `${checked[3]}-${checked[2].padStart(2, "0")}-${checked[1].padStart(2, "0")}` : new Date().toISOString().slice(0, 10);
 
 // ---- κοινά κομμάτια από το index.html
@@ -174,7 +176,7 @@ for (const [id, sl, title] of EXTRA) {
   v = v.replace(/ data-to="[^"]*"/g, "");
   const text = v.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   const h2 = (v.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/) || [, ""])[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-  write(sl, head({ title: `${title} | Ξεκάθαρα Κύπρος`, desc: cut(text.slice(h2.length).trim(), 158), url: `${SITE}/${sl}/` }).replace("</head>", ld({ "@context": "https://schema.org", "@graph": [ORG, { "@type": "WebPage", "@id": `${SITE}/${sl}/`, url: `${SITE}/${sl}/`, name: title, inLanguage: "el", dateModified: lastmod, publisher: { "@id": SITE + "/#org" } }, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Ξεκάθαρα Κύπρος", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: title.split(";")[0].split(":")[0], item: `${SITE}/${sl}/` }] }].concat(faqLD ? [faqLD] : []) }) + "\n</head>") + "\n<main>\n" + v + "\n</main>\n" + tail);
+  write(sl, head({ title: `${title} | Ξεκάθαρα Κύπρος`, desc: cut(text.slice(h2.length).trim(), 158), url: `${SITE}/${sl}/` }).replace("</head>", ld({ "@context": "https://schema.org", "@graph": [ORG, { "@type": "WebPage", "@id": `${SITE}/${sl}/`, url: `${SITE}/${sl}/`, name: title, inLanguage: "el", dateModified: MOD[sl] || lastmod, publisher: { "@id": SITE + "/#org" } }, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Ξεκάθαρα Κύπρος", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: title.split(";")[0].split(":")[0], item: `${SITE}/${sl}/` }] }].concat(faqLD ? [faqLD] : []) }) + "\n</head>") + "\n<main>\n" + v + "\n</main>\n" + tail);
 }
 
 // ---- η παλιά σελίδα /ti-kano/ στέλνει στο «Πώς γίνεται η αλλαγή» της καρτέλας Αυτοκίνητο
@@ -194,14 +196,14 @@ fs.writeFileSync(path.join(ROOT, "404.html"), head({ title: "Δεν βρέθηκ
 // ---- sitemap, robots
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, p]) => `<url><loc>${u}</loc><lastmod>${lastmod}</lastmod><priority>${p}</priority></url>`).join("\n")}
+${urls.map(([u, p]) => `<url><loc>${u}</loc><lastmod>${MOD[u.slice(SITE.length + 1).replace(/\/$/, "")] || lastmod}</lastmod><priority>${p}</priority></url>`).join("\n")}
 </urlset>
 `);
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 // ---- αρχική σελίδα: στοιχεία για Google/Viber και λίστα θεμάτων στο τέλος
-const homeTitle = "Τι επιτρέπεται να αλλάξεις στο αυτοκίνητο και στη μοτοσικλέτα στην Κύπρο | Ξεκάθαρα Κύπρος";
-const homeDesc = "Φιμέ, φώτα, εξάτμιση, ζάντες, χαμήλωμα, MOT: τι επιτρέπεται, τι θέλει έγκριση από το ΤΟΜ και τι απαγορεύεται. Με απλά λόγια και με την επίσημη πηγή.";
+const homeTitle = "Τι επιτρέπεται στο αυτοκίνητο, τη μοτοσικλέτα και το πατίνι στην Κύπρο | Ξεκάθαρα Κύπρος";
+const homeDesc = "Φιμέ, εξάτμιση, ζάντες, χαμήλωμα, MOT, ηλεκτρικό πατίνι, και τι δικαιούσαι αν σε σταματήσει η Αστυνομία. Απλά λόγια, με την επίσημη πηγή.";
 const seo = `<!--seo-->\n` + head({ title: homeTitle, desc: homeDesc, url: SITE + "/" })
   .split("\n").filter(l => /<meta name="description"|<link rel="canonical"|og:|twitter:|theme-color|rel="icon"|apple-touch-icon|rel="manifest"/.test(l)).join("\n")
   .replace('content="article"', 'content="website"') + '\n' + ld({ "@context": "https://schema.org", "@graph": [ORG, { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "Ξεκάθαρα Κύπρος", inLanguage: "el", publisher: { "@id": SITE + "/#org" } }] }) + `\n<!--/seo-->`;
