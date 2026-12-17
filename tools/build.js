@@ -11,7 +11,7 @@ const SLUG = {
   esoterika: "kathismata-ixosystima", filtro: "filtro-aera",
   "m-mot": "mot-motosikletas", "m-fota": "fota-motosikletas", "m-exatmisi": "exatmisi-motosikletas", "m-metatropes": "metatropes-motosikletas",
 };
-const EXTRA = [["mot", "mot", "Πότε κάνω MOT και για τι κόβεσαι; MOT αυτοκινήτου στην Κύπρο"], ["diadikasia", "ti-kano", "Τι κάνω για μετατροπή στο αυτοκίνητο: έντυπα ΤΟΜ, Αστυνομία, πρόστιμα"]];
+const EXTRA = [["mot", "mot", "Πότε κάνω MOT και για τι κόβεσαι; MOT αυτοκινήτου στην Κύπρο"], ["diadikasia", "ti-kano", "Τι κάνω για μετατροπή στο αυτοκίνητο: έντυπα ΤΟΜ, Αστυνομία, πρόστιμα"], ["dikaiomata", "dikaiomata", "Σε σταμάτησε η Αστυνομία; Τι δικαιούσαι και τι όχι στην Κύπρο"]];
 
 const s = h.indexOf("const T=["), e = h.indexOf("const L={");
 const { T, M } = new Function(h.slice(s, e) + ";return {T,M}")();
@@ -67,7 +67,7 @@ ${style}
 <body>
 ${notice}
 <nav class="tabs" aria-label="Ενότητες"><div class="tabrow">
-<a href="/#auto">Αυτοκίνητο</a><a href="/#moto">Μοτοσικλέτα</a><a href="/mot/">MOT</a><a href="/ti-kano/">Τι κάνω</a><a href="/#piges">Πηγές</a>
+<a href="/#auto">Αυτοκίνητο</a><a href="/#moto">Μοτοσικλέτα</a><a href="/mot/">MOT</a><a href="/ti-kano/">Τι κάνω</a><a href="/dikaiomata/">Δικαιώματα</a><a href="/#piges">Πηγές</a>
 </div></nav>
 `;
 const tail = `
