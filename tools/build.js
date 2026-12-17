@@ -11,15 +11,15 @@ const SLUG = {
   esoterika: "kathismata-ixosystima", filtro: "filtro-aera",
   "m-mot": "mot-motosikletas", "m-fota": "fota-motosikletas", "m-exatmisi": "exatmisi-motosikletas", "m-metatropes": "metatropes-motosikletas",
 };
-const EXTRA = [["mot", "mot", "Πότε κάνω MOT και για τι κόβεσαι; MOT αυτοκινήτου στην Κύπρο"], ["dikaiomata", "dikaiomata", "Σε σταμάτησε η Αστυνομία; Τι δικαιούσαι και τι όχι στην Κύπρο"]];
+const EXTRA = [["mot", "mot", "Πότε κάνω MOT και για τι κόβεσαι; MOT αυτοκινήτου στην Κύπρο"], ["dikaiomata", "dikaiomata", "Σε σταμάτησε η Αστυνομία; Τι δικαιούσαι και τι όχι στην Κύπρο"], ["patini", "patini", "Ηλεκτρικό πατίνι στην Κύπρο: ηλικία, κράνος, πού κυκλοφορείς, πρόστιμα"]];
 
 const s = h.indexOf("const T=["), e = h.indexOf("const L={");
-const { T, M } = new Function(h.slice(s, e) + ";return {T,M}")();
+const { T, M, P, R } = new Function(h.slice(s, e) + ";return {T,M,P:typeof P=='undefined'?[]:P,R:typeof R=='undefined'?[]:R}")();
 const ALL = T.concat(M);
 for (const x of ALL) if (!SLUG[x.id]) throw new Error("Λείπει slug για " + x.id);
 
 const esc = v => String(v).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-const L = { ok: "Επιτρέπεται, με όρους", warn: "Θέλει έγκριση", no: "Απαγορεύεται" };
+const L = { ok: "Επιτρέπεται, με όρους", warn: "Θέλει έγκριση", no: "Απαγορεύεται", r: "Δικαίωμά σου", d: "Υποχρέωσή σου" };
 const QM = { y: "✓", n: "✗", w: "!", i: "i", u: "?" }, QL = { y: "Ναι", n: "Όχι", w: "Με όρους", i: "Καλό να ξέρεις", u: "Δεν διευκρινίζεται" };
 const cut = (t, n) => t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n - 1)) + "…";
 const between = (a, b) => { const i = h.indexOf(a), j = h.indexOf(b, i); if (i < 0 || j < 0) throw new Error("Δεν βρέθηκε " + a); return h.slice(i, j + b.length); };
@@ -34,7 +34,7 @@ const suggest = between('<section class="band suggest"', "</section>");
 const footerInner = between('<footer class="band">', "</footer>").replace(/<nav class="topics"[\s\S]*?<\/nav>/, "");
 
 const topicNav = () => `<nav class="topics" aria-label="Όλα τα θέματα"><b>Θέματα:</b> ` +
-  ALL.map(x => `<a href="/${SLUG[x.id]}/">${esc(x.t)}</a>`).concat(EXTRA.map(([, sl, t]) => `<a href="/${sl}/">${esc(sl === "mot" ? "MOT αυτοκινήτου" : "Δικαιώματα με την Αστυνομία")}</a>`)).join(" · ") + `</nav>`;
+  ALL.map(x => `<a href="/${SLUG[x.id]}/">${esc(x.t)}</a>`).concat(EXTRA.map(([, sl, t]) => `<a href="/${sl}/">${esc({ mot: "MOT αυτοκινήτου", dikaiomata: "Δικαιώματα με την Αστυνομία", patini: "Ηλεκτρικό πατίνι" }[sl])}</a>`)).join(" · ") + `</nav>`;
 const footer = footerInner.replace("</div></footer>", topicNav() + "</div></footer>");
 
 const head = ({ title, desc, url }) => `<!DOCTYPE html>
@@ -67,7 +67,7 @@ ${style}
 <body>
 ${notice}
 <nav class="tabs" aria-label="Ενότητες"><div class="tabrow">
-<a href="/#auto">Αυτοκίνητο</a><a href="/#moto">Μοτοσικλέτα</a><a href="/mot/">MOT</a><a href="/dikaiomata/">Δικαιώματα</a><a href="/#piges">Πηγές</a>
+<a href="/#auto">Αυτοκίνητο</a><a href="/#moto">Μοτοσικλέτα</a><a href="/patini/">Πατίνι</a><a href="/mot/">MOT</a><a href="/dikaiomata/">Δικαιώματα</a><a href="/#piges">Πηγές</a>
 </div></nav>
 `;
 const tail = `
@@ -78,11 +78,11 @@ ${footer}
 </html>
 `;
 
-const C = { ok: "#1fae5b", warn: "#f2a900", no: "#e0362c" };
+const C = { ok: "#1fae5b", warn: "#f2a900", no: "#e0362c", r: "#1fae5b", d: "#f2a900" };
 const cardHTML = x => `<details class="card seen" id="${x.id}" open><summary>
 <span class="sdots">${x.s.map(s => `<i class="dot d-${s}" title="${L[s]}"></i>`).join("")}</span>
 <span class="stitle"><span class="num">${x.n}</span>${esc(x.t)}</span><span class="chev" aria-hidden="true"></span>
-<span class="sshort ${x.vs ? "v-" + x.vs : ""}">${x.v ? `<span class="verdict" style="--u:${x.s.length > 1 ? `linear-gradient(90deg,${C[x.s[0]]} 50%,${C[x.s[1]]} 50%)` : C[x.s[0]] || "#888"}">${esc(x.v)}</span>` : ""}${esc(x.sh)}</span></summary>
+<span class="sshort ${x.vs ? "v-" + x.vs : ""}">${x.v ? `<span class="verdict" style="--u:${x.u || (x.s.length > 1 ? `linear-gradient(90deg,${C[x.s[0]]} 50%,${C[x.s[1]]} 50%)` : C[x.s[0]] || "#888")}">${esc(x.v)}</span>` : ""}${esc(x.sh)}</span></summary>
 <div class="cbody">
 ${x.q ? `<ul class="quick">${x.q.map(([m, t]) => `<li><span class="m m-${m}" aria-label="${QL[m]}">${QM[m]}</span><span>${esc(t)}</span></li>`).join("")}</ul>
 <details class="more"><summary>Γιατί: όλες οι λεπτομέρειες και ο νόμος</summary><div>` : ""}
@@ -161,9 +161,20 @@ for (const [id, sl, title] of EXTRA) {
   const open = h.slice(h.lastIndexOf("<section", h.indexOf(`id="${id}" hidden>`)), h.indexOf(`id="${id}" hidden>`)) + `id="${id}">`;
   v = open.replace(" view", "") + v.slice(`id="${id}" hidden>`.length);
   v = v.replace(/href="#mot"/g, 'href="/mot/"').replace(/href="#(auto|moto|patini|piges)"/g, 'href="/#$1"').replace(/href="#dikaiomata"/g, 'href="/dikaiomata/"');
+  const LIST = { dikaiomata: ["rcards", R], patini: ["pcards", P] }[id];
+  let faqLD = null;
+  if (LIST) {
+    const [cid, arr] = LIST;
+    if (!v.includes(`<div class="list" id="${cid}"></div>`)) throw new Error("Δεν βρέθηκε " + cid);
+    const qa = arr.filter(x => /[;;]$/.test(x.t) && x.q && x.q[0]).map(x => [x.t, `${x.v}. ${x.q[0][1]}`]);
+    v = v.replace(`<div class="list" id="${cid}"></div>`, `<div class="cards">${arr.map(cardHTML).join("\n")}</div>` +
+      (qa.length ? `\n<section class="faq"><h2>Ερωτήσεις που κάνει ο κόσμος</h2>\n${qa.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join("\n")}\n<p class="faqsrc">Οι απαντήσεις είναι οι ίδιες γραμμές με τις κάρτες πιο πάνω. Η πηγή είναι γραμμένη σε κάθε κάρτα.</p>\n</section>` : ""));
+    if (qa.length) faqLD = { "@type": "FAQPage", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  }
+  v = v.replace(/ data-to="[^"]*"/g, "");
   const text = v.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-  const h2 = (v.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [, ""])[1].replace(/<[^>]+>/g, "");
-  write(sl, head({ title: `${title} | Ξεκάθαρα Κύπρος`, desc: cut(text.slice(h2.length).trim(), 158), url: `${SITE}/${sl}/` }).replace("</head>", ld({ "@context": "https://schema.org", "@graph": [ORG, { "@type": "WebPage", "@id": `${SITE}/${sl}/`, url: `${SITE}/${sl}/`, name: title, inLanguage: "el", dateModified: lastmod, publisher: { "@id": SITE + "/#org" } }, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Ξεκάθαρα Κύπρος", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: title.split(";")[0].split(":")[0], item: `${SITE}/${sl}/` }] }] }) + "\n</head>") + "\n<main>\n" + v + "\n</main>\n" + tail);
+  const h2 = (v.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/) || [, ""])[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  write(sl, head({ title: `${title} | Ξεκάθαρα Κύπρος`, desc: cut(text.slice(h2.length).trim(), 158), url: `${SITE}/${sl}/` }).replace("</head>", ld({ "@context": "https://schema.org", "@graph": [ORG, { "@type": "WebPage", "@id": `${SITE}/${sl}/`, url: `${SITE}/${sl}/`, name: title, inLanguage: "el", dateModified: lastmod, publisher: { "@id": SITE + "/#org" } }, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Ξεκάθαρα Κύπρος", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: title.split(";")[0].split(":")[0], item: `${SITE}/${sl}/` }] }].concat(faqLD ? [faqLD] : []) }) + "\n</head>") + "\n<main>\n" + v + "\n</main>\n" + tail);
 }
 
 // ---- η παλιά σελίδα /ti-kano/ στέλνει στο «Πώς γίνεται η αλλαγή» της καρτέλας Αυτοκίνητο
